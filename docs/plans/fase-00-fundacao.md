@@ -1,6 +1,6 @@
 # Plano: Fase 0 — Fundação técnica
 
-- **Status:** Em andamento
+- **Status:** Concluído (2026-12-14)
 - **Skills:** game-architect → godot-developer → qa-tester
 - **Relacionado:** GDD, ARCHITECTURE §2/§8/§10, ADR-0002
 
@@ -34,8 +34,13 @@ serviços globais (autoloads) testados, cena principal e uma tela de depuração
 - [x] 1. ADR-0002 + `project.godot` (renderer, Jolt, FPS, escala 3D, InputMap) + teste de configuração — developer
 - [x] 2. `QualityPreset` + `Settings` + presets `.tres` + testes — developer
 - [x] 3. `EventBus`, `GameState`, `WorldClock` (núcleo), `SaveManager` (núcleo) + testes — developer/qa
-- [ ] 4. `main.tscn`, overlay de depuração + teste de integração — developer/qa
-- [ ] 5. Revisão, `check.sh --lint`, relatório de QA, commit — qa
+- [x] 4. `main.tscn`, overlay de depuração + teste de integração — developer/qa
+- [x] 5. Revisão, `check.sh --lint`, relatório de QA, commit — qa
+
+## Registro
+- 2026-12-14: FSR 1 indisponível no renderizador Mobile do Godot 4.8 → escala bilinear (ADR-0002 corrigido).
+- 2026-12-14: bug no framework de testes (`_end_test` com objeto liberado) corrigido com teste de regressão.
+- 2026-12-14: verificação visual com Vulkan Mobile por software (lavapipe) e fallback OpenGL confirmado.
 
 ## Fora de escopo
 Jogador, mundo, UI de jogo (fases 1+).

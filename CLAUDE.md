@@ -73,11 +73,14 @@ tools/check.sh                # importa o projeto, valida todos os scripts/cenas
 tools/check.sh --lint         # idem + gdlint/gdformat (gdtoolkit), se instalado
 tools/run_tests.sh            # só os testes (aceita filtro: tools/run_tests.sh test_inventory)
 tools/smoke_test_godot.sh     # verifica a instalação do Godot num projeto temporário
+tools/screenshot.sh out.png   # renderiza de verdade (Vulkan por software + Xvfb) e salva um screenshot
 ```
 
 - Nas sessões em nuvem, o ambiente "meu-jogo-godot" já instala o Godot e o gdtoolkit ao iniciar
   (`godot` fica no PATH). Detalhes e comandos manuais em `docs/SETUP_GODOT.md`.
 
+- Use `tools/screenshot.sh` para conferir visualmente cenas 3D/UI; a imagem vale, os números de FPS não
+  (software). Requer `mesa-vulkan-drivers` (o setup do ambiente instala).
 - O binário pode ser sobrescrito com a variável `GODOT_BIN`.
 - `tools/check.sh` retorna código ≠ 0 em qualquer erro de parse, erro de script, cena quebrada ou teste falho.
 - Se o Godot não puder ser baixado (rede bloqueada), diga isso ao usuário — não declare os testes como aprovados.

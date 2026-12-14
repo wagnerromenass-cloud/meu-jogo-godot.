@@ -15,6 +15,7 @@ if [ -d meu-jogo-godot. ]; then
   ln -sf "$HOME/.local/share/godot/$V/godot" /usr/local/bin/godot
 fi
 pip install -q "gdtoolkit==4.*" || echo "gdtoolkit nao instalado (lint opcional)"
+apt-get install -y -q mesa-vulkan-drivers xvfb || echo "renderizacao por software indisponivel"
 ```
 
 Resultado: `godot` no PATH, binário em `~/.local/share/godot/<versão>/godot`, `gdlint`/`gdformat` instalados.
@@ -39,6 +40,7 @@ Windows/macOS: instale o Godot 4.8 normalmente e aponte os scripts para ele:
 | `tools/check.sh` | Importa o projeto, valida **todos** os `.gd` e `.tscn` e roda os testes. Código ≠ 0 em qualquer erro. |
 | `tools/check.sh --lint` | Idem + `gdlint` e `gdformat --check`. |
 | `tools/run_tests.sh [filtro]` | Só os testes (ex.: `tools/run_tests.sh inventory`). |
+| `tools/screenshot.sh [saída.png] [frames] [cena] [LxA]` | Roda o jogo com renderização real (Vulkan Mobile via lavapipe + Xvfb) e salva o último frame. Para conferir imagem, não para medir FPS. |
 
 Comandos Godot equivalentes (para depuração manual):
 
@@ -60,6 +62,9 @@ godot --headless --path . --check-only -s res://caminho/script.gd    # parse de 
 Ordem de busca do binário: `GODOT_BIN` → instalação do `setup_godot.sh` → `godot4`/`godot` no PATH.
 
 ## 5. Limitações
+
+- Sem GPU no contêiner: `tools/screenshot.sh` usa Vulkan por software (lavapipe). Sem o driver, o Godot
+  cai automaticamente para OpenGL (llvmpipe) — o mesmo fallback do ADR-0002.
 
 - Headless não renderiza: FPS, shaders e aparência só podem ser avaliados no editor ou no aparelho.
 - Exportar APK exige Android SDK, JDK e keystore (não instalados no ambiente em nuvem).

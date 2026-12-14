@@ -1,0 +1,34 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/debug_overlay.gd" id="1_dbg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dbg"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="DebugOverlay" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_dbg")
+
+[node name="Panel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+mouse_filter = 2
+offset_left = 8.0
+offset_top = 8.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dbg")
+
+[node name="StatsLabel" type="Label" parent="Panel"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 16
+text = "FPS --"
+
+[node name="RefreshTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+autostart = true

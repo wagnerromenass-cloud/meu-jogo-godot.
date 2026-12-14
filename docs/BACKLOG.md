@@ -4,7 +4,7 @@ Formato: `- [ ] <título> — plano: docs/plans/<arquivo>.md — skill: <respons
 Roteiro completo: `docs/plans/ROADMAP.md`.
 
 ## Em andamento
-- [ ] Fase 0 — Fundação técnica — plano: docs/plans/fase-00-fundacao.md — skills: architect, developer, qa
+_(aguardando início da Fase 1)_
 
 ## Próximos
 - [ ] Fase 1 — Jogador e controles
@@ -21,3 +21,4 @@ Roteiro completo: `docs/plans/ROADMAP.md`.
 - [x] Configuração do ambiente de desenvolvimento autônomo (CLAUDE.md, skills, testes, ferramentas)
 - [x] Setup do Godot no ambiente em nuvem
 - [x] Planejamento aprovado: GDD, ARCHITECTURE, ADR-0002, ROADMAP
+- [x] Fase 0 — Fundação técnica — plano: docs/plans/fase-00-fundacao.md — QA: docs/qa/2026-12-14-fase-00.md
