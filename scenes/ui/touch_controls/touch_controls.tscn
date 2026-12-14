@@ -1,0 +1,66 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/touch_controls/touch_controls.gd" id="1_tc"]
+[ext_resource type="Script" path="res://scenes/ui/touch_controls/joystick_view.gd" id="2_jv"]
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_tc")
+
+[node name="JoystickView" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_jv")
+
+[node name="AttackButton" type="TouchScreenButton" parent="."]
+unique_name_in_owner = true
+action = "attack"
+
+[node name="Label" type="Label" parent="AttackButton"]
+offset_right = 140.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 20
+text = "Atacar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="JumpButton" type="TouchScreenButton" parent="."]
+unique_name_in_owner = true
+action = "jump"
+
+[node name="Label" type="Label" parent="JumpButton"]
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 18
+text = "Pular"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InteractButton" type="TouchScreenButton" parent="."]
+unique_name_in_owner = true
+action = "interact"
+
+[node name="Label" type="Label" parent="InteractButton"]
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 18
+text = "Usar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SprintButton" type="TouchScreenButton" parent="."]
+unique_name_in_owner = true
+
+[node name="Label" type="Label" parent="SprintButton"]
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 18
+text = "Correr"
+horizontal_alignment = 1
+vertical_alignment = 1
