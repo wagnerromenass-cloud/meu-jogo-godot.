@@ -1,6 +1,6 @@
 # ADR-0001: Godot 4.8, GDScript, Android e renderizador Compatibility
 
-- **Status:** Aceito
+- **Status:** Aceito — o item "renderizador" foi substituído pelo ADR-0002 (jogo 3D)
 - **Data:** 2026-12-14
 
 ## Contexto

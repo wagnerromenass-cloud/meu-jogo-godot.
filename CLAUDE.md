@@ -10,7 +10,9 @@ principal: planeja, escreve, revisa, testa e corrige o código sem depender do u
 |---|---|
 | Engine | Godot **4.8-stable** (fixada em `tools/godot_version.txt`) |
 | Linguagem | **GDScript** com tipagem estática. Nada de C#/GDExtension sem um ADR aprovado. |
-| Renderizador | `gl_compatibility` (OpenGL ES 3 — maior cobertura de aparelhos Android). Ver `docs/decisions/ADR-0001-plataforma-e-renderizador.md`. |
+| Renderizador | `mobile` (Vulkan) com fallback automático para OpenGL. Ver `docs/decisions/ADR-0002-renderizador-mobile-vulkan.md`. |
+| Física 3D | Jolt |
+| Aparelho de referência | POCO F6 (Snapdragon 8s Gen 3 / Adreno 735) |
 | Alvo principal | Android (arm64-v8a), orientação paisagem, entrada por toque |
 | Alvo secundário | Desktop (somente para desenvolvimento e testes) |
 
@@ -126,8 +128,9 @@ funcionalidade precisar delas.
 - **60 FPS** em aparelho intermediário; nunca abaixo de 30 FPS.
 - Draw calls < 100 por frame em 2D (< 150 em 3D); usar atlas, `TileMapLayer` e `MultiMeshInstance` para repetição.
 - Memória de textura < 256 MB; texturas com compressão ETC2/ASTC; tamanhos potência de 2 quando possível.
-- Sem sombras dinâmicas em tempo real nem pós-processamento pesado por padrão.
-- Física: preferir `Area2D`/formas simples; desativar `process`/`physics_process` de nós fora da tela
+- No máximo uma luz direcional com sombra curta (≈35 m, 2 splits); sem SSAO/SSR/SSIL/volumétricos.
+- FPS travado em 60 (modo Economia 30); escala 3D com FSR 1 (70–75%), UI em resolução nativa.
+- Física: formas simples (cápsula, caixa, cilindro, `HeightMapShape3D`), colisores só perto do jogador; desativar `process`/`physics_process` de nós fora da tela
   (`VisibleOnScreenEnabler2D/3D`).
 - Mundo grande = streaming por *chunks*; nunca carregar o mapa inteiro de uma vez.
 
@@ -142,5 +145,7 @@ funcionalidade precisar delas.
 
 ## 11. Estado atual
 
-Ambiente configurado; **o jogo ainda não começou**. O próximo passo é o usuário descrever a ideia do jogo
-para a skill `game-architect` produzir o documento de design e o plano inicial em `docs/`.
+Jogo: **Floresta Perdida** — 3D, sobrevivência e exploração em floresta, mundo aberto de 512 × 512 m.
+Planejamento aprovado integralmente pelo usuário (não reduzir escopo):
+`docs/GDD.md`, `docs/ARCHITECTURE.md`, `docs/plans/ROADMAP.md` (fases 0–9).
+Fase em andamento e próximos passos: `docs/BACKLOG.md`. Ao terminar cada fase, apresentar os resultados ao usuário.
