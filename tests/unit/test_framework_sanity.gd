@@ -33,6 +33,16 @@ func test_signal_watch() -> void:
 	assert_eq(get_signal_args(self, "pinged"), [7])
 
 
+func test_watched_object_can_be_freed_by_the_test() -> void:
+	# Regressão: _end_test não pode falhar se o objeto observado já foi liberado.
+	var node := Node.new()
+	add_child(node)
+	watch_signals(node)
+	node.free()
+	_end_test()
+	assert_true(_watched.is_empty())
+
+
 func test_await_frames() -> void:
 	_frames_seen = 0
 	var counter := func() -> void: _frames_seen += 1

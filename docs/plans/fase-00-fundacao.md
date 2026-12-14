@@ -32,7 +32,7 @@ serviços globais (autoloads) testados, cena principal e uma tela de depuração
 
 ## Etapas
 - [x] 1. ADR-0002 + `project.godot` (renderer, Jolt, FPS, escala 3D, InputMap) + teste de configuração — developer
-- [ ] 2. `QualityPreset` + `Settings` + presets `.tres` + testes — developer
+- [x] 2. `QualityPreset` + `Settings` + presets `.tres` + testes — developer
 - [ ] 3. `EventBus`, `GameState`, `WorldClock` (núcleo), `SaveManager` (núcleo) + testes — developer/qa
 - [ ] 4. `main.tscn`, overlay de depuração + teste de integração — developer/qa
 - [ ] 5. Revisão, `check.sh --lint`, relatório de QA, commit — qa

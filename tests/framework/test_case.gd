@@ -20,8 +20,11 @@ func _begin_test(test_name: String) -> void:
 
 func _end_test() -> void:
 	for c: Dictionary in _watched:
+		# O objeto observado pode ter sido liberado pelo teste: checar antes de atribuir.
+		if not is_instance_valid(c["object"]):
+			continue
 		var obj: Object = c["object"]
-		if is_instance_valid(obj) and obj.is_connected(c["signal"], c["callable"]):
+		if obj.is_connected(c["signal"], c["callable"]):
 			obj.disconnect(c["signal"], c["callable"])
 	_watched.clear()
 

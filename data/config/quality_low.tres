@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QualityPreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/quality_preset.gd" id="1_qp"]
+
+[resource]
+script = ExtResource("1_qp")
+id = &"low"
+display_name = "Baixo"
+max_fps = 60
+scaling_3d_scale = 0.6
+msaa_3d = 0
+shadows_enabled = false
+shadow_distance = 25
+view_distance = 70
+vegetation_density = 0.6

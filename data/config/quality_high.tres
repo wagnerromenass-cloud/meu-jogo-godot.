@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QualityPreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/quality_preset.gd" id="1_qp"]
+
+[resource]
+script = ExtResource("1_qp")
+id = &"high"
+display_name = "Alto"
+max_fps = 60
+scaling_3d_scale = 0.9
+msaa_3d = 1
+shadows_enabled = true
+shadow_distance = 40
+view_distance = 110
+vegetation_density = 1.0
