@@ -1,5 +1,31 @@
 # Recursos de terceiros (arte, áudio, fontes)
 
+Direção de arte atual: **realismo** (ADR-0004). Padrões: `docs/ART_STANDARDS.md`.
+
+## Política de licenças
+| Licença | Uso |
+|---|---|
+| CC0 | Preferida. Uso comercial livre; creditamos mesmo assim. |
+| CC-BY 3.0/4.0 | Permitida, com crédito na tela de créditos e registro aqui. |
+| Gratuita com licença própria (ex.: Mixamo) | Só com aprovação do usuário e download feito por ele. |
+| Paga | Só com aprovação do usuário (custo é decisão dele). |
+| NC (não comercial), ND, "NoAI", sem licença clara | **Proibida.** |
+
+## Biblioteca realista (ADR-0004)
+| Fonte | Licença | O que usamos | Fases | Acesso |
+|---|---|---|---|---|
+| Poly Haven — modelos (coleções *Pine Forest*, *Verdant Trail*) | CC0 | abetos, pinheiros, mudas, grama, samambaia, musgo, rochas com musgo, pedregulhos, tocos, troncos mortos, raízes, galhos secos, arbustos, urtiga, flores (dente-de-leão, pervinca) | 2.1, 2, 3 | API `api.polyhaven.com` (liberada) |
+| Poly Haven — props | CC0 | machados de madeira, facão, lanterna, fogueira de pedra, balde, caixote, barris | 3, 6 | idem |
+| Poly Haven — texturas PBR | CC0 | solo de floresta, agulhas de pinheiro, musgo, rocha, lama, areia, madeira, casca | 2.1+ | idem |
+| ambientCG | CC0 | texturas PBR complementares (neve, rocha de montanha, lona, cordas, madeira cortada) | 2, 6 | `ambientcg.com` (liberada) |
+| MakeHuman / MPFB 2 | núcleo CC0 (código do plugin GPL, não distribuído) | humano realista, pele, olhos, cabelo, roupas CC0 | 2.2 | precisa liberar `files.makehumancommunity.org` / repositório do MPFB |
+| Quaternius — Universal Animation Library | CC0 | animações humanoides (*retargeting*) | 2.2+ | já no projeto |
+| OpenGameArt (CC0 verificados um a um) | CC0 | cervos com *rig* e animação (autor CDmir); lobo a localizar | 7 | liberada |
+| Kenney | CC0 | ícones e elementos de interface (não modelos 3D do mundo) | 3, 6, 8 | liberada |
+
+Os pacotes da Quaternius abaixo (estilo da etapa 2.0) serão substituídos espécie por espécie
+a partir da etapa 2.1.
+
 Todos os recursos abaixo são **CC0 1.0** (domínio público): uso comercial livre, sem exigir crédito.
 Mesmo assim, creditamos os autores na tela de créditos do jogo.
 Para baixar novamente: `tools/fetch_assets.sh` (idempotente). Cada pasta tem o `LICENSE.txt` original.

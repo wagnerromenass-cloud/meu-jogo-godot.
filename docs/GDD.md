@@ -62,9 +62,11 @@ coleta recursos, fabrica ferramentas e constrói um abrigo antes que a noite tra
 - Seed fixa no MVP: todos jogam o mesmo mapa.
 
 ## 8. Estilo visual e áudio
-**Estilizado semi-realista** (ADR-0003, substitui o "low poly de paleta" original): modelos CC0 da
-Quaternius com texturas pintadas, terreno PBR (Poly Haven), vento por shader, água com profundidade e
-espuma, céu com nuvens e névoa guiados pela hora. Névoa de distância para atmosfera e
+**Realismo** (ADR-0004, substitui o estilizado do ADR-0003): floresta temperada de coníferas
+fotográfica (abetos, pinheiros, sub-bosque, musgo, rochas), terreno e materiais PBR, lago realista,
+montanhas com perspectiva aérea, luz e névoa guiadas pela hora, personagem humano realista, animais
+realistas e construções detalhadas. Estratégia e técnicas em `docs/VISUAL_STRATEGY.md`; padrões em
+`docs/ART_STANDARDS.md`. Névoa de distância para atmosfera e
 para esconder o limite de visão. Áudio ambiente (floresta dia/noite), passos, golpes, uivos. A arte de cada
 sistema entra na fase do sistema (ver ROADMAP, "Arte por fase"); licenças em `docs/ASSETS.md`.
 
@@ -74,8 +76,8 @@ sistema entra na fase do sistema (ver ROADMAP, "Arte por fase"); licenças em `d
 pesca, agricultura, minimapa.
 
 ## 10. Metas de desempenho (POCO F6)
-60 FPS travado (modo Economia a 30), escala 3D a 75%, ≤ 150 draw calls, < 300 mil triângulos visíveis, < 1 GB de RAM,
-APK < 150 MB. Detalhes em `docs/ARCHITECTURE.md` §8.
+60 FPS travado (modo Economia a 30), escala 3D a 75%, ≤ 150 draw calls, triângulos por preset
+(Médio ≤ 650 mil, calibrado no aparelho — `docs/VISUAL_STRATEGY.md` §5), < 1 GB de RAM, APK < 150 MB. Detalhes em `docs/ARCHITECTURE.md` §8.
 
 ## 11. Riscos
 | Risco | Mitigação |
@@ -84,4 +86,5 @@ APK < 150 MB. Detalhes em `docs/ARCHITECTURE.md` §8.
 | Travadas ao gerar chunks | Geração em threads, 1 chunk por frame entrando na cena |
 | Colisão de milhares de árvores | Árvores como dados + proxies de colisão só perto do jogador |
 | Sensação do toque | Validada pelo usuário no aparelho ao fim da Fase 1 |
-| Arte e animação | Placeholders até a Fase 9; pacotes CC0 exigem liberar o host na rede |
+| Arte realista no celular | Pipeline de arte próprio (cartões, LOD, impostores, AO cozida) e medição no APK a cada melhoria |
+| Personagem e animais realistas gratuitos | Caminhos CC0 (MPFB, OpenGameArt) com alternativas decididas pelo usuário (`VISUAL_STRATEGY.md` §9) |

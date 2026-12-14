@@ -149,6 +149,8 @@ funcionalidade precisar delas.
 ## 11. Estado atual
 
 Jogo: **Floresta Perdida** — 3D, sobrevivência e exploração em floresta, mundo aberto de 512 × 512 m.
+Direção de arte oficial: **realismo** (`docs/decisions/ADR-0004-realismo.md`, `docs/VISUAL_STRATEGY.md`,
+`docs/ART_STANDARDS.md`); desempenho só vale medido no APK real.
 Planejamento aprovado integralmente pelo usuário (não reduzir escopo):
 `docs/GDD.md`, `docs/ARCHITECTURE.md`, `docs/plans/ROADMAP.md` (fases 0–9).
 Fase em andamento e próximos passos: `docs/BACKLOG.md`. Ao terminar cada fase, apresentar os resultados ao usuário.

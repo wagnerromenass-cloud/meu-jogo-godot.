@@ -1,6 +1,6 @@
 # ADR-0003: Direção de arte "estilizado semi-realista" e pipeline de assets
 
-- **Status:** Aceito (aprovado pelo usuário em 2026-12-14)
+- **Status:** Substituído pelo ADR-0004 (realismo) quanto ao estilo; o pipeline (itens 2–4) continua valendo
 - **Substitui:** GDD §8 ("low poly, cores chapadas, placeholders até a Fase 9")
 
 ## Contexto

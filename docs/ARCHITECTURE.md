@@ -70,13 +70,15 @@ distribuição + troca de materiais), `DayNightCurve` (gradientes e curvas por h
 |---|---|
 | FPS | 60 travado (`application/run/max_fps`); modo Economia 30 |
 | Frame | scripts ≤ 4 ms, física ≤ 2 ms, render ≤ 8 ms |
-| Draw calls / triângulos | < 150 / < 300 mil |
+| Draw calls / triângulos | < 150 / Médio ≤ 650 mil (por preset, `VISUAL_STRATEGY.md` §5) |
 | RAM / APK | < 1 GB / < 150 MB |
 
 Técnicas: escala 3D bilinear a 70–75% com UI nativa (FSR 1 não existe no renderizador Mobile — ADR-0002); qualidade adaptativa (média > 18 ms por 5 s → reduz escala);
-textura de paleta única; MultiMesh; LOD automático; uma luz direcional com sombra curta (35 m, 2 splits),
-desligada à noite; luzes de fogueira sem sombra (máx. 4); sem SSAO/SSR/SSIL/volumétricos; céu por shader
-simples sem reflexos em tempo real; Jolt com colisores só perto do jogador; IA a 5 Hz defasada;
+materiais compartilhados por categoria (ADR-0004); MultiMesh; LOD do importador + LODs manuais e
+impostores para árvores; AO cozida nos assets e no terreno; uma luz direcional com sombra curta
+(20–50 m por preset, 2 splits), sem sombra à noite; luzes de fogueira sem sombra (máx. 4); sem
+SSAO/SSR/SSIL/volumétricos; céu por shader com radiância incremental, reflexo planar só no Alto;
+oclusão (`OccluderInstance3D`) por montanhas e rochas grandes; Jolt com colisores só perto do jogador; IA a 5 Hz defasada;
 sobrevivência a 1 Hz; texturas ASTC.
 
 ## 9. Save (JSON, `save_version`)
@@ -111,3 +113,12 @@ Saves de versões antigas são migrados por `SaveManager._migrate()`; nunca queb
 ## 11. Testes
 Unitários para toda lógica pura; integração para cenas (jogador, streaming de chunks, coleta, IA).
 `tools/check.sh` executa tudo em headless.
+
+## 12. Pipeline de arte (ADR-0004)
+- `tools/art/` — scripts Python: `polyhaven_fetch.py` (API do Poly Haven) e scripts que rodam no
+  Blender 5.3 como módulo (`bpy` num venv criado por `tools/art/setup_blender.sh`): redução de malha,
+  folhagem em cartões cozidos, LODs, AO por vértice, impostores, exportação glb.
+- Saída em `assets/models/<categoria>/<id>/`; os brutos ficam em `~/.cache/floresta-assets/` (fora do git).
+- Godot consome os glb pelas `VegetationSpecies` (MultiMesh) e cenas de props; materiais do projeto.
+- Modo de medição (`tools/benchmark/` + botão no overlay): percurso fixo e estatísticas de frame no
+  aparelho; é a única validação de desempenho aceita (`docs/VISUAL_STRATEGY.md` §7).
