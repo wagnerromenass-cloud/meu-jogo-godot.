@@ -21,6 +21,11 @@ controle no desktop), com a mesma base que o mundo aberto usará na Fase 2.
    sensibilidade de `Settings` — **teste automatizado** (yaw/pitch) + **visual** (screenshot).
 7. Arena de teste com chão, rampas e obstáculos; `main.tscn` abre o jogo — **teste de integração + screenshot**.
 8. Sensação do toque no aparelho — **só no aparelho (usuário)**.
+9. Animações provisórias (parado, andar, correr, no ar) trocadas pelo estado, com velocidade de reprodução
+   proporcional à velocidade real — **teste automatizado**.
+10. Ganchos para sistemas futuros: `input_enabled`, `speed_multiplier`, sinais `interact_requested` e
+    `attack_requested` — **teste automatizado**.
+11. APK de depuração para o POCO F6, se o ambiente permitir — **exportação + verificação da assinatura**.
 
 ## Design técnico
 - `scripts/core/joystick_math.gd` (`JoystickMath`, puro): deslocamento do dedo → vetor 0–1 com zona morta reescalada.
@@ -48,10 +53,12 @@ controle no desktop), com a mesma base que o mundo aberto usará na Fase 2.
 - [x] 3. Câmera em 3ª pessoa + testes — developer/qa
 - [x] 4. Controles de toque (joystick, arrasto, botões, área segura) + testes — developer/qa
 - [x] 5. `game.tscn`, `main.tscn`, screenshot, revisão, QA e entrega — qa
+- [x] 6. Animações provisórias (`PlayerAnimator` + `AnimationPlayer` no nó `Visual`) e ganchos — developer/qa
+- [ ] 7. APK de depuração — developer/qa
 
 ## Registro
 - 2026-12-14: zona morta dupla no analógico corrigida (get_vector com deadzone 0).
 - 2026-12-14: preset Android e guia `docs/ANDROID_EXPORT.md` adiantados para o teste de toque no aparelho.
 
 ## Fora de escopo
-Interação real (Fase 3), ataque real (Fase 7), animações e modelo final (Fase 9), HUD de status (Fase 4).
+Interação real (Fase 3), ataque real (Fase 7), modelo e animações finais (Fase 9), HUD de status (Fase 4).
