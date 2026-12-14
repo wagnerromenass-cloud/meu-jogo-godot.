@@ -88,7 +88,17 @@ Saves de versões antigas são migrados por `SaveManager._migrate()`; nunca queb
 
 ## 10. Entrada (InputMap)
 `move_forward/back/left/right`, `look_left/right/up/down`, `interact`, `attack`, `sprint`, `jump`,
-`open_inventory`, `open_build`, `pause`. O toque gera as mesmas ações (`Input.action_press` / vetores).
+`open_inventory`, `open_build`, `pause`, `toggle_debug`. O toque gera as mesmas ações
+(`Input.action_press` com força analógica).
+
+- `TouchControls` (CanvasLayer) usa `_unhandled_input`: painéis `Control` da UI recebem o toque antes.
+  Metade esquerda = joystick flutuante; metade direita = arrasto de câmera (`look_dragged`);
+  botões `TouchScreenButton` com `action`. Ao perder o foco do app, solta todas as ações.
+- O jogador lê `Input.get_vector(..., deadzone = 0)`: o joystick aplica a própria zona morta e o InputMap
+  filtra cada eixo do controle; uma segunda zona morta distorceria o analógico.
+- Câmera: `PlayerCamera` (rig `top_level`) → `PitchPivot` → `SpringArm3D` → `Camera3D`; repassa o yaw ao
+  `Player.camera_yaw` para o movimento relativo à câmera.
+- Camadas de física: `PhysicsLayers` (world, player, creatures, interactables, structures, camera_blockers).
 
 ## 11. Testes
 Unitários para toda lógica pura; integração para cenas (jogador, streaming de chunks, coleta, IA).

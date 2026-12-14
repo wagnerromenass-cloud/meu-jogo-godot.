@@ -158,8 +158,8 @@ func _on_drag(drag: InputEventScreenDrag) -> void:
 ## Converte o vetor do joystick em forças das ações move_* (cada eixo em uma ação).
 func _set_joystick_output(output: Vector2) -> void:
 	_joy_output = output
-	_apply_axis("move_left", "move_right", output.x)
-	_apply_axis("move_forward", "move_back", output.y)
+	_apply_axis(&"move_left", &"move_right", output.x)
+	_apply_axis(&"move_forward", &"move_back", output.y)
 
 
 func _apply_axis(negative: StringName, positive: StringName, value: float) -> void:

@@ -1,3 +1,3 @@
 extends Node
-## Cena raiz do jogo. Na Fase 0 hospeda o overlay de depuração;
-## nas fases seguintes troca entre menu principal e partida.
+## Cena raiz. Fase 1: abre direto a partida (arena de teste) com o overlay de depuração.
+## Fase 8: troca entre menu principal e partida.

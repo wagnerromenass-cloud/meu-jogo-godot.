@@ -17,7 +17,22 @@ GODOT="$(resolve_godot)" || { echo "Godot não encontrado. Rode tools/setup_godo
 command -v xvfb-run >/dev/null || { echo "xvfb-run não instalado (apt-get install -y xvfb)." >&2; exit 2; }
 
 TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
+W="${SIZE%x*}"
+H="${SIZE#*x}"
+# O Movie Maker grava no tamanho da janela do projeto; para outra proporção (ex.: 20:9 do POCO F6)
+# usa-se um override.cfg temporário. Um override.cfg do usuário é preservado e restaurado.
+OVERRIDE="$ROOT_DIR/override.cfg"
+[[ -f "$OVERRIDE" ]] && cp "$OVERRIDE" "$TMP/override.cfg.user"
+cleanup() {
+  rm -f "$OVERRIDE"
+  [[ -f "$TMP/override.cfg.user" ]] && cp "$TMP/override.cfg.user" "$OVERRIDE"
+  rm -rf "$TMP"
+}
+trap cleanup EXIT
+{
+  [[ -f "$TMP/override.cfg.user" ]] && cat "$TMP/override.cfg.user"
+  printf '\n[display]\n\nwindow/size/window_width_override=%s\nwindow/size/window_height_override=%s\n' "$W" "$H"
+} > "$OVERRIDE"
 [[ -d .godot ]] || "$GODOT" --headless --path . --import >/dev/null 2>&1
 
 # shellcheck disable=SC2086

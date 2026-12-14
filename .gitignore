@@ -20,3 +20,6 @@ Thumbs.db
 
 # Claude Code (configuração local do usuário)
 .claude/settings.local.json
+
+# Gerado temporariamente por tools/screenshot.sh
+override.cfg

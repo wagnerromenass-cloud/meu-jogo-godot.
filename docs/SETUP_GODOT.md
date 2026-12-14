@@ -40,7 +40,7 @@ Windows/macOS: instale o Godot 4.8 normalmente e aponte os scripts para ele:
 | `tools/check.sh` | Importa o projeto, valida **todos** os `.gd` e `.tscn` e roda os testes. Código ≠ 0 em qualquer erro. |
 | `tools/check.sh --lint` | Idem + `gdlint` e `gdformat --check`. |
 | `tools/run_tests.sh [filtro]` | Só os testes (ex.: `tools/run_tests.sh inventory`). |
-| `tools/screenshot.sh [saída.png] [frames] [cena] [LxA]` | Roda o jogo com renderização real (Vulkan Mobile via lavapipe + Xvfb) e salva o último frame. Para conferir imagem, não para medir FPS. |
+| `tools/screenshot.sh [saída.png] [frames] [cena] [LxA]` | Roda o jogo com renderização real (Vulkan Mobile via lavapipe + Xvfb) e salva o último frame. Para conferir imagem, não para medir FPS. Ex.: `1600x720` simula a proporção 20:9 do POCO F6 (usa um `override.cfg` temporário). |
 
 Comandos Godot equivalentes (para depuração manual):
 

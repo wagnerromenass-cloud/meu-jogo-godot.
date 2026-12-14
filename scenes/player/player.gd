@@ -25,15 +25,15 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# deadzone 0: o joystick virtual já aplica a sua, e o InputMap já filtra cada eixo do controle;
 	# a zona morta padrão de get_vector seria uma segunda (e distorceria o analógico).
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back", 0.0)
+	var input := Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back", 0.0)
 	var direction := PlayerMotor.camera_relative_direction(input, camera_yaw)
 	var on_floor := is_on_floor()
 	var horizontal := _motor.horizontal_velocity(
-		velocity, direction, Input.is_action_pressed("sprint"), on_floor, delta
+		velocity, direction, Input.is_action_pressed(&"sprint"), on_floor, delta
 	)
 	var vertical := velocity.y
 	if on_floor:
-		if Input.is_action_just_pressed("jump"):
+		if Input.is_action_just_pressed(&"jump"):
 			vertical = movement_config.jump_velocity
 	else:
 		vertical += get_gravity().y * delta

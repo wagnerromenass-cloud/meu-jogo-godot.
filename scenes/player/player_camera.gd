@@ -38,7 +38,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	var stick := Input.get_vector(&"look_left", &"look_right", &"look_up", &"look_down")
 	if stick != Vector2.ZERO:
 		var step := deg_to_rad(stick_degrees_per_second) * delta * _sensitivity()
 		_rotate_by(-stick.x * step, -stick.y * step)

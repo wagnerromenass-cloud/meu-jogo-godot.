@@ -1,6 +1,6 @@
 # Plano: Fase 1 — Jogador e controles
 
-- **Status:** Em andamento
+- **Status:** Concluído (2026-12-14)
 - **Skills:** game-architect → godot-developer → qa-tester
 - **Relacionado:** GDD §4, ARCHITECTURE §6/§10, ROADMAP
 
@@ -47,7 +47,11 @@ controle no desktop), com a mesma base que o mundo aberto usará na Fase 2.
 - [x] 2. Jogador (cena, estados, física) + arena de teste + testes de integração — developer/qa
 - [x] 3. Câmera em 3ª pessoa + testes — developer/qa
 - [x] 4. Controles de toque (joystick, arrasto, botões, área segura) + testes — developer/qa
-- [ ] 5. `game.tscn`, `main.tscn`, screenshot, revisão, QA e entrega — qa
+- [x] 5. `game.tscn`, `main.tscn`, screenshot, revisão, QA e entrega — qa
+
+## Registro
+- 2026-12-14: zona morta dupla no analógico corrigida (get_vector com deadzone 0).
+- 2026-12-14: preset Android e guia `docs/ANDROID_EXPORT.md` adiantados para o teste de toque no aparelho.
 
 ## Fora de escopo
 Interação real (Fase 3), ataque real (Fase 7), animações e modelo final (Fase 9), HUD de status (Fase 4).
