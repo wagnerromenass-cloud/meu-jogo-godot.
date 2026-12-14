@@ -43,7 +43,7 @@ controle no desktop), com a mesma base que o mundo aberto usará na Fase 2.
 - Mouse no desktop gera toque (`emulate_touch_from_mouse`), então a mesma lógica é testada nos dois.
 
 ## Etapas
-- [ ] 1. `JoystickMath`, `PlayerMovementConfig`, `PlayerMotor` + testes — developer/qa
+- [x] 1. `JoystickMath`, `PlayerMovementConfig`, `PlayerMotor` + testes — developer/qa
 - [ ] 2. Jogador (cena, estados, física) + arena de teste + testes de integração — developer/qa
 - [ ] 3. Câmera em 3ª pessoa + testes — developer/qa
 - [ ] 4. Controles de toque (joystick, arrasto, botões, área segura) + testes — developer/qa

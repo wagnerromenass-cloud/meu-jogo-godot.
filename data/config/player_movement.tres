@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlayerMovementConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/player_movement_config.gd" id="1_pmc"]
+
+[resource]
+script = ExtResource("1_pmc")
+walk_speed = 3.5
+run_speed = 6.0
+acceleration = 20.0
+deceleration = 25.0
+air_control = 0.3
+turn_speed = 12.0
+jump_velocity = 4.5
