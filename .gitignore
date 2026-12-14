@@ -1,0 +1,22 @@
+# Godot
+.godot/
+.import/
+*.translation
+export.cfg
+export_credentials.cfg
+android/build/
+build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.tmp
+.vscode/
+.idea/
+
+# Claude Code (configuração local do usuário)
+.claude/settings.local.json
