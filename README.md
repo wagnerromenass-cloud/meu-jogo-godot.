@@ -11,4 +11,6 @@ tools/setup_godot.sh   # instala o Godot headless (Linux)
 tools/check.sh         # importa, valida scripts/cenas e roda os testes
 ```
 
+Detalhes de instalação e todos os comandos: [`docs/SETUP_GODOT.md`](docs/SETUP_GODOT.md).
+
 Para abrir no editor: Godot 4.8 → Importar → selecione `project.godot`.

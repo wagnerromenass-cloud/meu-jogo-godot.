@@ -70,7 +70,11 @@ tools/setup_godot.sh          # baixa o Godot headless (idempotente) para ~/.loc
 tools/check.sh                # importa o projeto, valida todos os scripts/cenas e roda os testes
 tools/check.sh --lint         # idem + gdlint/gdformat (gdtoolkit), se instalado
 tools/run_tests.sh            # só os testes (aceita filtro: tools/run_tests.sh test_inventory)
+tools/smoke_test_godot.sh     # verifica a instalação do Godot num projeto temporário
 ```
+
+- Nas sessões em nuvem, o ambiente "meu-jogo-godot" já instala o Godot e o gdtoolkit ao iniciar
+  (`godot` fica no PATH). Detalhes e comandos manuais em `docs/SETUP_GODOT.md`.
 
 - O binário pode ser sobrescrito com a variável `GODOT_BIN`.
 - `tools/check.sh` retorna código ≠ 0 em qualquer erro de parse, erro de script, cena quebrada ou teste falho.

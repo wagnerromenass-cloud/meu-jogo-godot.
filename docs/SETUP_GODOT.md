@@ -1,0 +1,65 @@
+# Setup do Godot e execução headless
+
+Versão usada: **Godot 4.8-stable** (fonte da verdade: `tools/godot_version.txt`).
+Para trocar de versão, edite esse arquivo e rode `tools/setup_godot.sh` — tudo o mais se ajusta.
+
+## 1. Nas sessões em nuvem do Claude Code
+
+O ambiente **"meu-jogo-godot"** tem um *setup script* que roda automaticamente quando o contêiner
+é criado do zero, antes do Claude começar:
+
+```bash
+if [ -d meu-jogo-godot. ]; then
+  bash meu-jogo-godot./tools/setup_godot.sh       # baixa o Godot do GitHub (≈50 MB)
+  V=$(tr -d '[:space:]' < meu-jogo-godot./tools/godot_version.txt)
+  ln -sf "$HOME/.local/share/godot/$V/godot" /usr/local/bin/godot
+fi
+pip install -q "gdtoolkit==4.*" || echo "gdtoolkit nao instalado (lint opcional)"
+```
+
+Resultado: `godot` no PATH, binário em `~/.local/share/godot/<versão>/godot`, `gdlint`/`gdformat` instalados.
+Se a sessão rodar em outro ambiente (ex.: Default), basta executar `tools/setup_godot.sh` manualmente.
+
+## 2. Na sua máquina (Linux)
+
+```bash
+tools/setup_godot.sh                      # instala em ~/.local/share/godot/<versão>/
+pip install "gdtoolkit==4.*"              # opcional: lint e formatação
+```
+
+Windows/macOS: instale o Godot 4.8 normalmente e aponte os scripts para ele:
+`export GODOT_BIN=/caminho/para/godot`.
+
+## 3. Comandos
+
+| Comando | O que faz |
+|---|---|
+| `tools/setup_godot.sh` | Instala o Godot da versão fixada (idempotente). |
+| `tools/smoke_test_godot.sh` | Verifica a instalação: cria um projeto temporário, importa e executa uma cena headless. Não toca no projeto. |
+| `tools/check.sh` | Importa o projeto, valida **todos** os `.gd` e `.tscn` e roda os testes. Código ≠ 0 em qualquer erro. |
+| `tools/check.sh --lint` | Idem + `gdlint` e `gdformat --check`. |
+| `tools/run_tests.sh [filtro]` | Só os testes (ex.: `tools/run_tests.sh inventory`). |
+
+Comandos Godot equivalentes (para depuração manual):
+
+```bash
+godot --headless --path . --import                                   # importa / gera .godot e cache de class_name
+godot --headless --path . -s res://tools/validate_project.gd         # valida scripts e cenas
+godot --headless --path . -s res://tests/framework/test_runner.gd -- <filtro>   # testes
+godot --headless --path . --quit-after 120                           # roda a cena principal por 120 frames
+godot --headless --path . --check-only -s res://caminho/script.gd    # parse de um script SceneTree isolado
+```
+
+## 4. Variáveis
+
+| Variável | Padrão | Uso |
+|---|---|---|
+| `GODOT_BIN` | — | Caminho de um binário Godot específico (tem prioridade). |
+| `GODOT_INSTALL_DIR` | `~/.local/share/godot/<versão>` | Onde `setup_godot.sh` instala. |
+
+Ordem de busca do binário: `GODOT_BIN` → instalação do `setup_godot.sh` → `godot4`/`godot` no PATH.
+
+## 5. Limitações
+
+- Headless não renderiza: FPS, shaders e aparência só podem ser avaliados no editor ou no aparelho.
+- Exportar APK exige Android SDK, JDK e keystore (não instalados no ambiente em nuvem).
