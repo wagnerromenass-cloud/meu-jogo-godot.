@@ -17,7 +17,11 @@ run/max_fps=60
 
 [autoload]
 
+EventBus="*res://autoload/event_bus.gd"
 Settings="*res://autoload/settings.gd"
+GameState="*res://autoload/game_state.gd"
+WorldClock="*res://autoload/world_clock.gd"
+SaveManager="*res://autoload/save_manager.gd"
 
 [display]
 
