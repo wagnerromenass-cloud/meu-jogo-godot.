@@ -8,6 +8,7 @@ e apresentação dos resultados ao usuário.
 |---|---|---|---|
 | 0. Fundação | Projeto pronto para 3D mobile | ADR-0002 e configuração do projeto; InputMap; autoloads (EventBus, Settings, GameState, WorldClock, SaveManager); presets de qualidade; `main.tscn`; overlay de depuração | architect, developer, qa |
 | 1. Jogador e controles | Andar e olhar numa arena de teste | Jogador cápsula (`CharacterBody3D`) + estados; câmera 3ª pessoa (`SpringArm3D`); joystick virtual flutuante; arrastar câmera; botões de ação; arena de teste | developer, qa |
+| 2.0 Amostra visual | Direção de arte aprovável (screenshots + APK) | Pipeline de assets CC0; terreno PBR; vegetação em MultiMesh com vento; água; céu, névoa e luz por hora; personagem animado; presets — `docs/plans/fase-02-0-amostra-visual.md` | architect, world-designer, developer, qa |
 | 2. Mundo | Floresta de 512 m explorável | `TerrainGenerator`; `ChunkCoords` + `ChunkManager` com streaming em threads; malha/colisão de terreno; `ScatterGenerator` + MultiMesh; lago e água; névoa, céu e bordas; marcos | world-designer, developer, qa |
 | 3. Coleta e inventário | Coletar madeira, pedra, galho, fruta | `ItemData`/`ResourceNodeData`; `Inventory`; pool de proxies + interação; tela de inventário; reaparecimento | world-designer, developer, qa |
 | 4. Sobrevivência | Fome, sede, vida | `SurvivalConfig` + `SurvivalStats`; comer e beber; barras na HUD com avisos; morte, renascimento e bolsa | world-designer, developer, qa |
@@ -16,3 +17,9 @@ e apresentação dos resultados ao usuário.
 | 7. Animais e inimigos | Cervo e lobo, combate | Componentes de vida/hitbox/hurtbox; `creature_base` com estados; cervo; lobo; spawner com limites e pool; combate do jogador | developer, world-designer, qa |
 | 8. Save e ciclo do app | Partida persistente | `SaveManager` completo + migração; salvamento automático; pausa/retomada do Android; botão Voltar; menu principal e de pausa; opções | developer, qa |
 | 9. Polimento | Versão jogável no aparelho | Arte low poly (CC0); animações; áudio; qualidade adaptativa; rodada de desempenho no POCO F6 (roteiro para o usuário); passos de exportação do APK | todas |
+
+## Arte por fase (ADR-0003)
+A direção de arte "estilizado semi-realista" vale a partir da etapa 2.0: cada fase entrega a arte
+final dos seus sistemas (Fase 2: mundo inteiro com os shaders e espécies da amostra; Fase 3: recursos
+coletáveis; Fase 6: ferramentas, fogueira e abrigo; Fase 7: animais). A Fase 9 fica com o polimento,
+o áudio e a roupa final do personagem, não com a troca de toda a arte.

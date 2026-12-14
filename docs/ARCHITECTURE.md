@@ -27,14 +27,17 @@ Ordem de carregamento: EventBus → Settings → GameState → WorldClock → Sa
 | `SurvivalStats` | Fome, sede, vida em ticks de 1 s a partir de `SurvivalConfig` |
 | `CraftingRules` | Verifica e aplica receitas sobre um `Inventory` |
 | `DayNightCurve` | Hora → ângulo do sol, cor/energia da luz, cor da névoa e do céu |
-| `TerrainGenerator` | Altura determinística (seed + FastNoiseLite + máscara de bordas + marcos) |
-| `ScatterGenerator` | Posições de árvores/rochas/arbustos por chunk, determinísticas |
+| `TerrainGenerator` | Altura/normal/inclinação determinísticas (seed + FastNoiseLite: colinas, detalhe, anel de montanhas, bacia do lago, clareira) a partir de `TerrainConfig` |
+| `TerrainMeshBuilder` | Malha em grade (UV = xz do mundo, tangentes, buraco opcional) e `HeightMapShape3D` |
+| `GrassTuftBuilder` | Malha procedural de tufos de grama (3 triângulos por folha, cor por vértice) |
+| `ScatterGenerator` | Transformações + variantes por espécie e retângulo, determinísticas (regras de `VegetationSpecies`: água, inclinação, ruído, clareira) |
 | `ChunkCoords` | Conversões mundo ↔ chunk, vizinhança |
 | `QualityPreset` | Parâmetros de renderização por nível (Baixo/Médio/Alto/Economia) |
 
 ## 4. Dados (`scripts/resources` → instâncias em `data/`)
 `ItemData`, `RecipeData`, `ResourceNodeData`, `CreatureData`, `BuildableData`, `SurvivalConfig`,
-`WorldConfig`, `QualityPreset`.
+`WorldConfig`, `QualityPreset`, `TerrainConfig`, `VegetationSpecies` (cenas/malhas + regras de
+distribuição + troca de materiais), `DayNightCurve` (gradientes e curvas por hora).
 
 ## 5. Componentes (`scripts/components`)
 `HealthComponent`, `HitboxComponent`, `HurtboxComponent`, `InteractableComponent`, `HarvestableComponent`.
@@ -43,6 +46,11 @@ Ordem de carregamento: EventBus → Settings → GameState → WorldClock → Sa
 - `main/main.tscn` — raiz; troca de telas (menu ↔ jogo), overlay de depuração.
 - `main/game.tscn` — mundo + jogador + HUD + controles de toque.
 - `player/player.tscn` — `CharacterBody3D`, máquina de estados, `SpringArm3D` + `Camera3D`.
+- `world/visual_sample.tscn` (etapa 2.0) — terreno 128 m + fundo de montanhas, lago, `VegetationLayer`
+  (um `MultiMeshInstance3D` por célula de 48 m e variante; detalhe em 32 m), `Atmosphere` (sol, lua,
+  céu por shader, névoa, vento global). A Fase 2 reaproveita essas peças nos chunks.
+- `player/survivor_model.tscn` — manequim da Universal Animation Library com roupa provisória por
+  cor de vértice, mochila e animações renomeadas para os estados do jogador.
 - `world/world.tscn` — `ChunkManager`, céu/luz, água, marcos; `chunk.tscn` (terreno + MultiMesh por tipo).
 - `creatures/` — `creature_base.gd`, cervo, lobo, `spawner.gd` com pool.
 - `buildables/` — fogueira, abrigo, `build_placer.gd` (fantasma verde/vermelho).

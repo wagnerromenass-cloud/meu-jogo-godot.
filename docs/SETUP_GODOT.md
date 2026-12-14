@@ -41,6 +41,10 @@ Windows/macOS: instale o Godot 4.8 normalmente e aponte os scripts para ele:
 | `tools/check.sh --lint` | Idem + `gdlint` e `gdformat --check`. |
 | `tools/run_tests.sh [filtro]` | Só os testes (ex.: `tools/run_tests.sh inventory`). |
 | `tools/export_android.sh [saída.apk]` | Gera um APK **de depuração** (templates + SDK mínimo do Ubuntu, ver `docs/ANDROID_EXPORT.md`). Baixa ~1,35 GB de templates na primeira vez. |
+| `tools/fetch_assets.sh` | Baixa os pacotes CC0 (Quaternius pelo espelho do OpenGameArt, texturas do Poly Haven) para o projeto, reduz texturas a ≤ 1024 px e configura a importação. Idempotente. |
+| `tools/configure_texture_imports.py` | Força compressão VRAM (ETC2/ASTC) + mipmaps nos `.import` das texturas (normal maps marcados). |
+| `tools/capture_sample.sh <pasta> [qualidade] [LxA]` | Screenshots da amostra visual em 9 combinações de vista e hora. |
+| `tools/measure_sample.sh` | Draw calls, primitivas e VRAM da amostra nos 4 presets × 3 vistas (render por software: FPS não vale). |
 | `tools/screenshot.sh [saída.png] [frames] [cena] [LxA]` | Roda o jogo com renderização real (Vulkan Mobile via lavapipe + Xvfb) e salva o último frame. Para conferir imagem, não para medir FPS. Ex.: `1600x720` simula a proporção 20:9 do POCO F6 (usa um `override.cfg` temporário). |
 
 Comandos Godot equivalentes (para depuração manual):

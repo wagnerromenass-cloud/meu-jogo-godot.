@@ -1,6 +1,6 @@
 # Plano: Etapa 2.0 — Pipeline de arte e amostra visual
 
-- **Status:** Em andamento
+- **Status:** Concluída — aguardando aprovação do usuário (QA: `docs/qa/2026-12-14-fase-02-0.md`)
 - **Skills:** game-architect → world-designer / godot-developer → qa-tester
 - **Relacionado:** GDD §8, ADR-0002 (renderizador), ADR-0003 (direção de arte), ROADMAP (Fase 2)
 
@@ -57,11 +57,11 @@ O usuário aprova a amostra (screenshots + APK) antes de a Fase 2 começar.
 
 ## Etapas
 - [x] 1. Baixar pacotes, `tools/fetch_assets.sh`, `docs/ASSETS.md`, ADR-0003 — architect
-- [ ] 2. Terreno (config, gerador, malha, colisão, shader) + testes — world/developer/qa
-- [ ] 3. Vegetação (espécies, distribuição, MultiMesh, vento) + testes — world/developer/qa
-- [ ] 4. Água, céu, névoa e atmosfera por hora + testes — world/developer/qa
-- [ ] 5. Personagem humano animado + testes — developer/qa
-- [ ] 6. Presets, orçamento, screenshots, APK, revisão e relatório — qa
+- [x] 2. Terreno (config, gerador, malha, colisão, shader) + testes — world/developer/qa
+- [x] 3. Vegetação (espécies, distribuição, MultiMesh, vento) + testes — world/developer/qa
+- [x] 4. Água, céu, névoa e atmosfera por hora + testes — world/developer/qa
+- [x] 5. Personagem humano animado + testes — developer/qa
+- [x] 6. Presets, orçamento, screenshots, APK, revisão e relatório — qa
 
 ## Fora de escopo
 Chunks/streaming e os 512 m (Fase 2); árvores derrubáveis (Fase 3); dormir e ciclo completo
@@ -72,3 +72,10 @@ Chunks/streaming e os 512 m (Fase 2); árvores derrubáveis (Fase 3); dormir e c
   oficial no OpenGameArt (mesmos arquivos, CC0).
 - 2026-12-14: "Ultimate Animated Character Pack" (CC0) avaliado e descartado: proporções chibi não
   combinam com o estilo semi-realista e não tem correr/pular.
+- 2026-12-14: orçamento de draw calls estourado no Médio (140–188) → células de 48 m (detalhe 32 m),
+  menos variantes por espécie; tufos de grama com 1 segmento. Resultado: Médio 69–107.
+- 2026-12-14: folhas escuras → removida a inversão manual da normal (o Godot já inverte com
+  `cull_disabled`); `shadows_disabled` deixava a folhagem preta no Mobile (revertido). Copas no lado da
+  sombra recebem `foliage_fill` (emissão proporcional à luz ambiente, quase zero à noite).
+- 2026-12-14: reflexo planar no Alto não implementado; Alto usa o mesmo reflexo do céu + profundidade
+  do Médio, com ondas/espuma completas. Fica para a Fase 9 se o aparelho tiver folga.

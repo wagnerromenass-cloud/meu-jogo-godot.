@@ -2,6 +2,8 @@ extends CanvasLayer
 ## Overlay de desempenho: FPS, tempo de frame, draw calls, primitivas, nós e memória.
 ## Visível por padrão em builds de depuração.
 ## Alternar: F3 (ação "toggle_debug") ou toque com 3 dedos.
+## O botão "Qualidade" alterna os presets (Economia → Baixo → Médio → Alto) para testes no aparelho
+## enquanto o menu de opções (Fase 8) não existe.
 ## Atualiza a cada `update_interval` s (não por frame) para custo desprezível.
 
 const TOGGLE_TOUCH_COUNT := 3
@@ -14,12 +16,14 @@ var _touches: Dictionary = {}
 @onready var _panel: PanelContainer = %Panel
 @onready var _label: Label = %StatsLabel
 @onready var _timer: Timer = %RefreshTimer
+@onready var _quality_button: Button = %QualityButton
 
 
 func _ready() -> void:
 	visible = OS.is_debug_build()
 	_timer.wait_time = update_interval
 	_timer.timeout.connect(refresh)
+	_quality_button.pressed.connect(cycle_quality)
 	get_viewport().size_changed.connect(_fit_to_safe_area)
 	_fit_to_safe_area()
 	refresh()
@@ -42,6 +46,14 @@ func toggle() -> void:
 	visible = not visible
 	if visible:
 		refresh()
+
+
+## Passa para o próximo preset de qualidade (volta ao primeiro depois do último) e o salva.
+func cycle_quality() -> void:
+	var ids := Settings.get_quality_ids()
+	var next := (ids.find(Settings.quality_id) + 1) % ids.size()
+	Settings.set_quality(ids[next])
+	refresh()
 
 
 ## Lê os monitores do motor e atualiza o texto.

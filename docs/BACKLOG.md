@@ -4,7 +4,8 @@ Formato: `- [ ] <título> — plano: docs/plans/<arquivo>.md — skill: <respons
 Roteiro completo: `docs/plans/ROADMAP.md`.
 
 ## Em andamento
-_(aguardando início da Fase 2)_
+- [ ] Etapa 2.0 — Amostra visual (direção de arte) — plano: docs/plans/fase-02-0-amostra-visual.md —
+  QA: docs/qa/2026-12-14-fase-02-0.md — **concluída, aguardando aprovação do usuário**
 
 ## Próximos
 - [ ] Fase 2 — Mundo (terreno, chunks, vegetação, lago)
@@ -15,6 +16,7 @@ _(aguardando início da Fase 2)_
 - [ ] Fase 7 — Animais e inimigos
 - [ ] Fase 8 — Save e ciclo do app
 - [ ] Fase 9 — Polimento, arte, áudio, desempenho no aparelho, exportação
+- [ ] Roupa final do personagem (Quaternius Modular Character Outfits, só no itch.io) — ADR-0003
 
 ## Concluído
 - [x] Configuração do ambiente de desenvolvimento autônomo (CLAUDE.md, skills, testes, ferramentas)

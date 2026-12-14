@@ -58,3 +58,15 @@ func test_hidden_overlay_skips_refresh() -> void:
 	overlay.get_node("%StatsLabel").text = "inalterado"
 	overlay.refresh()
 	assert_eq(overlay.get_node("%StatsLabel").text, "inalterado")
+
+
+func test_quality_button_cycles_presets() -> void:
+	var overlay := _overlay()
+	var button: Button = overlay.get_node("%QualityButton")
+	assert_true(button.custom_minimum_size.y >= 48.0, "alvo de toque ≥ 48")
+	Settings.set_quality(&"high", false)
+	button.pressed.emit()
+	assert_eq(Settings.quality_id, &"economy", "depois do último volta ao primeiro")
+	button.pressed.emit()
+	assert_eq(Settings.quality_id, &"low")
+	Settings.set_quality(Settings.DEFAULT_QUALITY)

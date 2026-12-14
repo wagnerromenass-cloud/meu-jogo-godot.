@@ -24,10 +24,22 @@ offset_left = 8.0
 offset_top = 8.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_dbg")
 
-[node name="StatsLabel" type="Label" parent="Panel"]
+[node name="Box" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+
+[node name="StatsLabel" type="Label" parent="Panel/Box"]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 16
 text = "FPS --"
+
+[node name="QualityButton" type="Button" parent="Panel/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 56)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Qualidade ▸"
 
 [node name="RefreshTimer" type="Timer" parent="."]
 unique_name_in_owner = true

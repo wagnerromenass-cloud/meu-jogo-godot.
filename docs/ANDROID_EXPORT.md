@@ -46,3 +46,14 @@ O projeto já traz o preset `Android` em `export_presets.cfg` (arm64-v8a, paisag
 - Toque com 3 dedos esconde/mostra o overlay.
 
 Envie esses números e impressões: eles calibram os valores em `data/config/` e `touch_controls.tscn`.
+
+## O que observar (etapa 2.0 — amostra visual)
+- O jogo abre direto na amostra (floresta de 128 m com lago). A montagem do mundo leva ~2,5 s no
+  desktop e é síncrona: no celular a tela pode ficar parada alguns segundos ao abrir (a Fase 2 move
+  isso para threads).
+- Anote no overlay **FPS**, **draw calls** e **VRAM** em cada preset (Economia, Baixo, Médio, Alto),
+  parado na clareira e olhando para o lago. A meta é 60 FPS no Médio. O botão **Qualidade ▸** no
+  overlay troca o preset (e o salva); toque com 3 dedos esconde/mostra o overlay.
+- O relógio do mundo avança: observe amanhecer, pôr do sol e noite (cores, névoa, escuridão).
+- Vento nas folhas e na grama, aparência da água, aquecimento do aparelho após ~10 min.
+- Personagem: animações de parado, andar, correr e pular combinam com o movimento?

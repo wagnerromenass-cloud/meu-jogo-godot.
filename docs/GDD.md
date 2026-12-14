@@ -62,9 +62,11 @@ coleta recursos, fabrica ferramentas e constrói um abrigo antes que a noite tra
 - Seed fixa no MVP: todos jogam o mesmo mapa.
 
 ## 8. Estilo visual e áudio
-Low poly estilizado, cores chapadas, uma textura de paleta compartilhada. Névoa de distância para atmosfera e
-para esconder o limite de visão. Áudio ambiente (floresta dia/noite), passos, golpes, uivos. Placeholders
-(formas geradas no Godot) até a Fase 9; arte final com pacotes CC0 (Kenney, Quaternius) ou modelos do usuário.
+**Estilizado semi-realista** (ADR-0003, substitui o "low poly de paleta" original): modelos CC0 da
+Quaternius com texturas pintadas, terreno PBR (Poly Haven), vento por shader, água com profundidade e
+espuma, céu com nuvens e névoa guiados pela hora. Névoa de distância para atmosfera e
+para esconder o limite de visão. Áudio ambiente (floresta dia/noite), passos, golpes, uivos. A arte de cada
+sistema entra na fase do sistema (ver ROADMAP, "Arte por fase"); licenças em `docs/ASSETS.md`.
 
 ## 9. Escopo
 **Incluído (fases 0–9):** tudo das seções 4–8.
