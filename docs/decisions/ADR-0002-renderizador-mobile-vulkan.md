@@ -18,7 +18,7 @@ O jogo aprovado ("Floresta Perdida") é 3D de mundo aberto, e o aparelho de refe
 - Física 3D com Jolt.
 
 ## Alternativas consideradas
-- **Manter Compatibility:** maior cobertura de aparelhos, mas sem FSR e com desempenho 3D inferior no alvo.
+- **Manter Compatibility:** maior cobertura de aparelhos, mas desempenho 3D inferior no aparelho-alvo.
 - **Forward+:** recursos de desktop (SDFGI, volumétricos) caros demais para celular.
 
 ## Consequências
