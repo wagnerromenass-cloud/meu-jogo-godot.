@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="VegetationSpecies" format=3]
+
+[ext_resource type="Material" path="res://data/vegetation/materials/fern_leaves.tres" id="1_brjt7"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Fern_1.gltf" id="2_ej64g"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="3_2xv5e"]
+
+[resource]
+script = ExtResource("3_2xv5e")
+id = &"ferns"
+scenes = Array[PackedScene]([ExtResource("2_ej64g")])
+materials = {
+"Leaves": ExtResource("1_brjt7")
+}
+density = 2.2
+scale_min = 0.12
+scale_max = 0.2
+max_slope_degrees = 35.0
+align_to_normal = 0.5
+noise_min = 0.42
+is_detail = true

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="VegetationSpecies" format=3]
+
+[ext_resource type="Material" path="res://data/vegetation/materials/grass.tres" id="1_hc38v"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Grass_Common_Short.gltf" id="2_jdyp1"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Grass_Common_Tall.gltf" id="3_cyrw5"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Grass_Wispy_Short.gltf" id="4_fm1gh"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Grass_Wispy_Tall.gltf" id="5_kwivm"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="6_xxc5o"]
+
+[resource]
+script = ExtResource("6_xxc5o")
+id = &"grass"
+scenes = Array[PackedScene]([ExtResource("2_jdyp1"), ExtResource("3_cyrw5"), ExtResource("4_fm1gh"), ExtResource("5_kwivm")])
+materials = {
+"Grass": ExtResource("1_hc38v")
+}
+density = 14.0
+scale_min = 0.28
+scale_max = 0.48
+min_height_above_water = 0.25
+max_height = 32.0
+max_slope_degrees = 38.0
+align_to_normal = 0.6
+noise_min = 0.18
+noise_frequency = 0.05
+sink = 0.03
+is_detail = true

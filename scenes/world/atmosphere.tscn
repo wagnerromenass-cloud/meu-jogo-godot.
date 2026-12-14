@@ -1,0 +1,69 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/atmosphere.gd" id="1_atm"]
+[ext_resource type="Resource" path="res://data/world/day_night_curve.tres" id="2_curve"]
+[ext_resource type="Shader" path="res://assets/shaders/sky.gdshader" id="3_sky"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cloud"]
+seed = 7
+frequency = 0.012
+fractal_octaves = 5
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cloud"]
+width = 512
+height = 512
+seamless = true
+noise = SubResource("FastNoiseLite_cloud")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+shader = ExtResource("3_sky")
+shader_parameter/cloud_noise = SubResource("NoiseTexture2D_cloud")
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ShaderMaterial_sky")
+process_mode = 2
+radiance_size = 1
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.05
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.04
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.68, 0.78, 0.86, 1)
+fog_sun_scatter = 0.25
+fog_density = 0.005
+fog_aerial_perspective = 0.35
+fog_sky_affect = 0.2
+fog_height = 1.5
+fog_height_density = 0.05
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.08
+
+[node name="Atmosphere" type="Node3D"]
+script = ExtResource("1_atm")
+curve = ExtResource("2_curve")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 0, 0)
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+shadow_blur = 1.5
+directional_shadow_mode = 1
+directional_shadow_max_distance = 35.0
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+light_color = Color(0.55, 0.65, 0.95, 1)
+light_energy = 0.0
+visible = false

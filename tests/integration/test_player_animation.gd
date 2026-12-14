@@ -22,7 +22,7 @@ func before_each() -> void:
 	add_child(_player)
 	_player.global_position = Vector3(0, 0.05, 0)
 	_animator = _player.get_node("PlayerAnimator")
-	_anim = _player.get_node("AnimationPlayer")
+	_anim = _animator.animation_player
 	await wait_physics_frames(10)
 
 
@@ -44,12 +44,16 @@ func test_all_state_animations_exist() -> void:
 
 
 func test_animation_tracks_point_to_existing_nodes() -> void:
-	for anim_name in _anim.get_animation_list():
+	var root := _anim.get_node(_anim.root_node)
+	for anim_name: StringName in PlayerAnimator.ANIMATIONS.values():
 		var animation := _anim.get_animation(anim_name)
 		for t in animation.get_track_count():
 			var path := animation.track_get_path(t)
-			var node := _player.get_node_or_null(NodePath(path.get_concatenated_names()))
+			var node := root.get_node_or_null(NodePath(path.get_concatenated_names()))
 			assert_not_null(node, "%s: trilha %s" % [anim_name, path])
+			var bone := path.get_concatenated_subnames()
+			if node is Skeleton3D and bone != "":
+				assert_true((node as Skeleton3D).find_bone(bone) >= 0, "osso %s" % bone)
 
 
 func test_idle_at_start() -> void:
@@ -77,15 +81,23 @@ func test_air_animation_when_jumping() -> void:
 	assert_eq(_animator.get_current_animation(), &"air")
 
 
-func test_walk_bobs_the_visual_node() -> void:
-	var visual: Node3D = _player.get_node("BodyPivot/Visual")
+func test_walk_moves_the_legs() -> void:
+	var model: SurvivorModel = _player.get_node("BodyPivot/Visual/SurvivorModel")
+	var thigh := model.skeleton.find_bone("DEF-thigh.L")
 	Input.action_press("move_forward")
-	var max_y := 0.0
+	await wait_physics_frames(10)
+	var first := model.skeleton.get_bone_pose_rotation(thigh)
+	var swing := 0.0
 	for i in 60:
-		await wait_frames(1)
-		max_y = maxf(max_y, visual.position.y)
-	assert_true(max_y > 0.02, "corpo sobe e desce ao andar: %s" % max_y)
-	assert_almost_eq(_player.get_node("BodyPivot/Visual/Face").position.z, -0.3, 0.001)
+		await wait_physics_frames(1)
+		swing = maxf(swing, first.angle_to(model.skeleton.get_bone_pose_rotation(thigh)))
+	assert_true(swing > deg_to_rad(15.0), "coxa balança ao andar: %.1f°" % rad_to_deg(swing))
+
+
+func test_model_faces_player_forward() -> void:
+	var model: SurvivorModel = _player.get_node("BodyPivot/Visual/SurvivorModel")
+	# O pacote olha para +Z; o jogo usa -Z como frente.
+	assert_almost_eq(model.rig.basis.z.z, -1.0, 0.001)
 
 
 func test_playback_speed_follows_real_speed() -> void:

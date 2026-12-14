@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/foliage.gdshader" id="1_4xnev"]
+[ext_resource type="Texture2D" path="res://assets/third_party/quaternius/stylized_nature_megakit/Leaves_NormalTree_C.png" id="2_7xmf5"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4xnev")
+shader_parameter/wind_model_height = 1.6
+shader_parameter/wind_sway = 0.08
+shader_parameter/wind_flutter = 0.02
+shader_parameter/shrink_start = null
+shader_parameter/shrink_end = null
+shader_parameter/albedo_texture = ExtResource("2_7xmf5")
+shader_parameter/tint = Color(0.95, 1, 0.85, 1)
+shader_parameter/variation_a = Color(1, 1, 1, 1)
+shader_parameter/variation_b = Color(0.78, 0.9, 0.55, 1)
+shader_parameter/alpha_cut = null
+shader_parameter/backlight_color = Color(0.3, 0.42, 0.1, 1)
+shader_parameter/normal_spherize = 0.6
+shader_parameter/crown_center_y = 0.7
+shader_parameter/roughness = null
+shader_parameter/vertex_ao = null

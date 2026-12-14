@@ -56,7 +56,7 @@ if [[ ! -f "$U/.done" ]]; then
 fi
 
 echo "3/3 Poly Haven — texturas PBR do terreno (1k)"
-# id: mapas (diff, nor_gl, arm = AO/rugosidade/metal)
+# id: mapas albedo e normal (GL); rugosidade é constante por camada no shader
 for id in grass_ground forest_leaves_02 rocky_terrain_02 forrest_sand_01; do
   P="$DEST/polyhaven/$id"
   [[ -f "$P/.done" ]] && continue
@@ -65,7 +65,7 @@ for id in grass_ground forest_leaves_02 rocky_terrain_02 forrest_sand_01; do
   python3 -I - "$CACHE/ph_$id.json" "$P" "$UA" <<'PY'
 import json, sys, urllib.request
 files = json.load(open(sys.argv[1]))
-for key, name in (("Diffuse", "albedo"), ("nor_gl", "normal"), ("arm", "arm")):
+for key, name in (("Diffuse", "albedo"), ("nor_gl", "normal")):
     url = files[key]["1k"]["jpg"]["url"]
     req = urllib.request.Request(url, headers={"User-Agent": sys.argv[3]})
     with urllib.request.urlopen(req, timeout=60) as r, open(f"{sys.argv[2]}/{name}.jpg", "wb") as out:
@@ -76,3 +76,13 @@ PY
 done
 
 echo "✓ Assets em $DEST ($(du -sh "$DEST" | cut -f1))"
+
+# Importa e configura as texturas para celular (VRAM ETC2/ASTC + mipmaps).
+source "$ROOT_DIR/tools/_godot_env.sh"
+if GODOT="$(resolve_godot)"; then
+  "$GODOT" --headless --path "$ROOT_DIR" --import >/dev/null 2>&1 || true
+  python3 "$ROOT_DIR/tools/configure_texture_imports.py"
+  "$GODOT" --headless --path "$ROOT_DIR" --import >/dev/null 2>&1 || true
+else
+  echo "Godot não encontrado: rode depois tools/configure_texture_imports.py + importação."
+fi

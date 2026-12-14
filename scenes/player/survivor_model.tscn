@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scenes/player/survivor_model.gd" id="1_sm"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/universal_animation_library/animation_library.glb" id="2_rig"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_canvas"]
+albedo_color = Color(0.42, 0.33, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Box_pack"]
+material = SubResource("Mat_canvas")
+size = Vector3(0.34, 0.42, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_roll"]
+albedo_color = Color(0.3, 0.36, 0.42, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="Cyl_roll"]
+material = SubResource("Mat_roll")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.38
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="Box_strap"]
+material = SubResource("Mat_canvas")
+size = Vector3(0.36, 0.05, 0.22)
+
+[node name="SurvivorModel" type="Node3D"]
+script = ExtResource("1_sm")
+
+[node name="Rig" parent="." instance=ExtResource("2_rig")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="BackpackAttachment" type="BoneAttachment3D" parent="Rig/Rig/Skeleton3D"]
+bone_name = "DEF-spine.003"
+
+[node name="Pack" type="MeshInstance3D" parent="Rig/Rig/Skeleton3D/BackpackAttachment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -0.2)
+mesh = SubResource("Box_pack")
+
+[node name="Bedroll" type="MeshInstance3D" parent="Rig/Rig/Skeleton3D/BackpackAttachment"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.2, -0.2)
+mesh = SubResource("Cyl_roll")
+
+[node name="Strap" type="MeshInstance3D" parent="Rig/Rig/Skeleton3D/BackpackAttachment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -0.06)
+mesh = SubResource("Box_strap")

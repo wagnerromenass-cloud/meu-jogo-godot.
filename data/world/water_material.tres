@@ -1,0 +1,56 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/water.gdshader" id="1_upe23"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gghhk"]
+seed = 23
+frequency = 0.03
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xicmd"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_gghhk")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_t22r8"]
+seed = 21
+frequency = 0.02
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vjvle"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_t22r8")
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2fcif"]
+seed = 22
+frequency = 0.035
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eonum"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_2fcif")
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_upe23")
+shader_parameter/normal_a = SubResource("NoiseTexture2D_vjvle")
+shader_parameter/normal_b = SubResource("NoiseTexture2D_eonum")
+shader_parameter/foam_noise = SubResource("NoiseTexture2D_xicmd")
+shader_parameter/quality = null
+shader_parameter/shallow_color = null
+shader_parameter/deep_color = null
+shader_parameter/foam_color = null
+shader_parameter/depth_fade = null
+shader_parameter/foam_width = null
+shader_parameter/normal_depth = null
+shader_parameter/wave_height = null
+shader_parameter/flow = null

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="DayNightCurve" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/day_night_curve.gd" id="1_c33d6"]
+
+[sub_resource type="Curve" id="Curve_ashe2"]
+_data = [Vector2(0, 0.35), 0.0, 1.0000001, 1, 1, Vector2(0.25, 0.6), 1.0000001, 3.5999992, 1, 1, Vector2(0.33333334, 0.9), 3.5999992, 0.60000014, 1, 1, Vector2(0.5, 1), 0.60000014, -0.4000001, 1, 1, Vector2(0.75, 0.9), -0.4000001, -4.666667, 1, 1, Vector2(0.825, 0.55), -4.666667, -1.1428572, 1, 1, Vector2(1, 0.35), -1.1428572, 0.0, 1, 1]
+point_count = 7
+
+[sub_resource type="Gradient" id="Gradient_qpg31"]
+offsets = PackedFloat32Array(0, 0.22916667, 0.27083334, 0.375, 0.5, 0.7708333, 0.825, 0.875, 1)
+colors = PackedColorArray(0.06, 0.08, 0.13, 1, 0.3, 0.3, 0.38, 1, 0.85, 0.7, 0.6, 1, 0.7, 0.78, 0.84, 1, 0.68, 0.78, 0.86, 1, 0.85, 0.72, 0.6, 1, 0.5, 0.36, 0.34, 1, 0.06, 0.08, 0.13, 1, 0.06, 0.08, 0.13, 1)
+
+[sub_resource type="Curve" id="Curve_3x2wq"]
+_limits = [0.0, 0.05, 0.0, 1.0]
+_data = [Vector2(0, 0.005), 0.0, 0.008727274, 1, 1, Vector2(0.22916667, 0.007), 0.008727274, -0.030000007, 1, 1, Vector2(0.3125, 0.0045), -0.030000007, -0.008914284, 1, 1, Vector2(0.45833334, 0.0032), -0.008914284, 0.0012000009, 1, 1, Vector2(0.7083333, 0.0035), 0.0012000009, 0.0059999977, 1, 1, Vector2(0.7916667, 0.004), 0.0059999977, 0.0047999993, 1, 1, Vector2(1, 0.005), 0.0047999993, 0.0, 1, 1]
+point_count = 7
+
+[sub_resource type="Curve" id="Curve_jowds"]
+_data = [Vector2(0, 0.06), 0.0, 0.4363636, 1, 1, Vector2(0.22916667, 0.16), 0.4363636, -0.76799995, 1, 1, Vector2(0.33333334, 0.08), -0.76799995, -0.48, 1, 1, Vector2(0.45833334, 0.02), -0.48, 0.03, 1, 1, Vector2(0.7916667, 0.03), 0.03, 0.14400001, 1, 1, Vector2(1, 0.06), 0.14400001, 0.0, 1, 1]
+point_count = 6
+
+[sub_resource type="Curve" id="Curve_6dquc"]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.20833333, 1), 0.0, -14.999996, 1, 1, Vector2(0.275, 0), -14.999996, 0.0, 1, 1, Vector2(0.7916667, 0), 0.0, 15.0, 1, 1, Vector2(0.85833335, 1), 15.0, 0.0, 1, 1, Vector2(1, 1), 0.0, 0.0, 1, 1]
+point_count = 6
+
+[sub_resource type="Gradient" id="Gradient_si4ku"]
+offsets = PackedFloat32Array(0, 0.21666667, 0.25416666, 0.3125, 0.5, 0.7583333, 0.80833334, 0.8541667, 1)
+colors = PackedColorArray(0.05, 0.07, 0.12, 1, 0.12, 0.12, 0.2, 1, 0.95, 0.6, 0.4, 1, 0.86, 0.83, 0.78, 1, 0.72, 0.84, 0.92, 1, 0.86, 0.75, 0.6, 1, 0.95, 0.5, 0.3, 1, 0.12, 0.1, 0.2, 1, 0.05, 0.07, 0.12, 1)
+
+[sub_resource type="Gradient" id="Gradient_hiuau"]
+offsets = PackedFloat32Array(0, 0.21666667, 0.25833333, 0.33333334, 0.5, 0.75, 0.8125, 0.85833335, 1)
+colors = PackedColorArray(0.02, 0.03, 0.08, 1, 0.05, 0.07, 0.16, 1, 0.25, 0.34, 0.58, 1, 0.27, 0.5, 0.82, 1, 0.23, 0.46, 0.8, 1, 0.3, 0.45, 0.74, 1, 0.2, 0.22, 0.42, 1, 0.04, 0.05, 0.13, 1, 0.02, 0.03, 0.08, 1)
+
+[sub_resource type="Gradient" id="Gradient_aiabf"]
+offsets = PackedFloat32Array(0, 0.25, 0.33333334, 0.5, 0.7083333, 0.8125, 1)
+colors = PackedColorArray(0.6, 0.4, 0.3, 1, 1, 0.52, 0.28, 1, 1, 0.84, 0.68, 1, 1, 0.96, 0.9, 1, 1, 0.86, 0.66, 1, 1, 0.48, 0.22, 1, 0.6, 0.4, 0.3, 1)
+
+[sub_resource type="Curve" id="Curve_h8so3"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0.25, 0), 0.0, 72.00007, 1, 1, Vector2(0.2625, 0.9), 72.00007, 3.272728, 1, 1, Vector2(0.35416666, 1.2), 3.272728, 1.0285711, 1, 1, Vector2(0.5, 1.35), 1.0285711, -0.7199999, 1, 1, Vector2(0.7083333, 1.2), -0.7199999, -3.4285707, 1, 1, Vector2(0.79583335, 0.9), -3.4285707, -54.000053, 1, 1, Vector2(0.8125, 0), -54.000053, 0.0, 1, 1]
+point_count = 7
+
+[resource]
+script = ExtResource("1_c33d6")
+sun_color = SubResource("Gradient_aiabf")
+sun_energy = SubResource("Curve_h8so3")
+sky_top = SubResource("Gradient_hiuau")
+sky_horizon = SubResource("Gradient_si4ku")
+night_amount = SubResource("Curve_6dquc")
+ambient_energy = SubResource("Curve_ashe2")
+fog_color = SubResource("Gradient_qpg31")
+fog_density = SubResource("Curve_3x2wq")
+fog_height_density = SubResource("Curve_jowds")

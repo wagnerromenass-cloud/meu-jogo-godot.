@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="VegetationSpecies" format=3]
+
+[ext_resource type="Material" path="res://data/vegetation/materials/bark_common.tres" id="1_4yyxa"]
+[ext_resource type="Material" path="res://data/vegetation/materials/leaves_common.tres" id="2_64u8a"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/CommonTree_1.gltf" id="3_4k46m"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/CommonTree_2.gltf" id="4_3rlnn"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/CommonTree_3.gltf" id="5_ortgx"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/CommonTree_4.gltf" id="6_rfbjv"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="7_sb2nx"]
+
+[resource]
+script = ExtResource("7_sb2nx")
+id = &"common_trees"
+scenes = Array[PackedScene]([ExtResource("3_4k46m"), ExtResource("4_3rlnn"), ExtResource("5_ortgx"), ExtResource("6_rfbjv")])
+materials = {
+"Bark_NormalTree": ExtResource("1_4yyxa"),
+"Leaves_NormalTree": ExtResource("2_64u8a")
+}
+density = 0.9
+scale_min = 0.85
+scale_max = 1.2
+min_height_above_water = 0.8
+max_height = 26.0
+max_slope_degrees = 28.0
+noise_min = 0.38
+noise_frequency = 0.025
+sink = 0.2
+clearing_margin = 4.0
+cast_shadow = true
+visibility_end = 160.0

@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/foliage.gdshader" id="1_6matx"]
+[ext_resource type="Texture2D" path="res://assets/third_party/quaternius/stylized_nature_megakit/Flowers.png" id="2_nrp5o"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6matx")
+shader_parameter/wind_model_height = 1.6
+shader_parameter/wind_sway = 0.08
+shader_parameter/wind_flutter = null
+shader_parameter/shrink_start = null
+shader_parameter/shrink_end = null
+shader_parameter/albedo_texture = ExtResource("2_nrp5o")
+shader_parameter/tint = null
+shader_parameter/variation_a = null
+shader_parameter/variation_b = null
+shader_parameter/alpha_cut = null
+shader_parameter/backlight_color = null
+shader_parameter/normal_spherize = 0.3
+shader_parameter/crown_center_y = 0.7
+shader_parameter/roughness = null
+shader_parameter/vertex_ao = null

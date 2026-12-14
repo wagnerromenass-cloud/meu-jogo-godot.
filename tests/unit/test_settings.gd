@@ -80,3 +80,24 @@ func test_corrupted_file_falls_back_to_defaults() -> void:
 	assert_eq(reloaded.quality_id, &"medium")
 	assert_almost_eq(reloaded.camera_sensitivity, 1.0)
 	reloaded.free()
+
+
+func test_presets_scale_up_from_economy_to_high() -> void:
+	var order: Array[StringName] = [&"economy", &"low", &"medium", &"high"]
+	for i in range(1, order.size()):
+		var lower: QualityPreset = _settings.PRESETS[order[i - 1]]
+		var higher: QualityPreset = _settings.PRESETS[order[i]]
+		var pair := "%s → %s" % [order[i - 1], order[i]]
+		assert_true(higher.view_distance >= lower.view_distance, "distância %s" % pair)
+		assert_true(higher.detail_distance >= lower.detail_distance, "detalhe %s" % pair)
+		assert_true(higher.detail_density >= lower.detail_density, "densidade %s" % pair)
+		assert_true(higher.water_quality >= lower.water_quality, "água %s" % pair)
+		assert_true(higher.scaling_3d_scale >= lower.scaling_3d_scale, "escala %s" % pair)
+
+
+func test_medium_is_the_reference_for_poco_f6() -> void:
+	var medium: QualityPreset = _settings.PRESETS[&"medium"]
+	assert_eq(medium.max_fps, 60)
+	assert_true(medium.shadows_enabled)
+	assert_almost_eq(medium.shadow_distance, 35.0, 0.01)
+	assert_almost_eq(medium.scaling_3d_scale, 0.75, 0.001)

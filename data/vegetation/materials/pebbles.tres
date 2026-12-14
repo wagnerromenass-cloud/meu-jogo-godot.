@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/third_party/quaternius/stylized_nature_megakit/PathRocks_Diffuse.png" id="1_15r1j"]
+
+[resource]
+albedo_texture = ExtResource("1_15r1j")
+roughness = 0.9

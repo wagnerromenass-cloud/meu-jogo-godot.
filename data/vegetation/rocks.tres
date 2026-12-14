@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="VegetationSpecies" format=3]
+
+[ext_resource type="Material" path="res://data/vegetation/materials/rocks.tres" id="1_nk684"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Rock_Medium_1.gltf" id="2_jwioe"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Rock_Medium_2.gltf" id="3_ck6u5"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Rock_Medium_3.gltf" id="4_buhgs"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="5_kcvj7"]
+
+[resource]
+script = ExtResource("5_kcvj7")
+id = &"rocks"
+scenes = Array[PackedScene]([ExtResource("2_jwioe"), ExtResource("3_ck6u5"), ExtResource("4_buhgs")])
+materials = {
+"Rocks": ExtResource("1_nk684")
+}
+density = 0.3
+scale_min = 0.35
+scale_max = 1.4
+min_height_above_water = -1.5
+max_height = 60.0
+max_slope_degrees = 50.0
+align_to_normal = 0.7
+sink = 0.3
+clearing_margin = 2.0
+cast_shadow = true
+visibility_end = 160.0

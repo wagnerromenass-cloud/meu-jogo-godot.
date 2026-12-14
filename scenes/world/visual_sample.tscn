@@ -1,0 +1,50 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/visual_sample.gd" id="1_vs"]
+[ext_resource type="Resource" path="res://data/world/terrain_sample.tres" id="2_cfg"]
+[ext_resource type="Material" path="res://data/world/terrain_material.tres" id="3_tmat"]
+[ext_resource type="Material" path="res://data/world/water_material.tres" id="4_wmat"]
+[ext_resource type="Script" path="res://scenes/world/vegetation_layer.gd" id="5_veg"]
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="6_atm"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="7_vsp"]
+[ext_resource type="Resource" path="res://data/vegetation/common_trees.tres" id="sp_0"]
+[ext_resource type="Resource" path="res://data/vegetation/pines.tres" id="sp_1"]
+[ext_resource type="Resource" path="res://data/vegetation/twisted_trees.tres" id="sp_2"]
+[ext_resource type="Resource" path="res://data/vegetation/dead_trees.tres" id="sp_3"]
+[ext_resource type="Resource" path="res://data/vegetation/rocks.tres" id="sp_4"]
+[ext_resource type="Resource" path="res://data/vegetation/bushes.tres" id="sp_5"]
+[ext_resource type="Resource" path="res://data/vegetation/ferns.tres" id="sp_6"]
+[ext_resource type="Resource" path="res://data/vegetation/grass.tres" id="sp_7"]
+[ext_resource type="Resource" path="res://data/vegetation/flowers.tres" id="sp_8"]
+[ext_resource type="Resource" path="res://data/vegetation/ground_plants.tres" id="sp_9"]
+[ext_resource type="Resource" path="res://data/vegetation/mushrooms.tres" id="sp_10"]
+[ext_resource type="Resource" path="res://data/vegetation/pebbles.tres" id="sp_11"]
+[ext_resource type="Resource" path="res://data/vegetation/grass_carpet.tres" id="sp_12"]
+
+[node name="VisualSample" type="Node3D"]
+script = ExtResource("1_vs")
+terrain_config = ExtResource("2_cfg")
+terrain_material = ExtResource("3_tmat")
+water_material = ExtResource("4_wmat")
+
+[node name="Atmosphere" parent="." instance=ExtResource("6_atm")]
+
+[node name="Terrain" type="MeshInstance3D" parent="."]
+
+[node name="Backdrop" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+
+[node name="TerrainBody" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TerrainBody"]
+
+[node name="Water" type="MeshInstance3D" parent="."]
+
+[node name="Vegetation" type="Node3D" parent="."]
+script = ExtResource("5_veg")
+species = Array[ExtResource("7_vsp")]([ExtResource("sp_0"), ExtResource("sp_1"), ExtResource("sp_2"), ExtResource("sp_3"), ExtResource("sp_4"), ExtResource("sp_5"), ExtResource("sp_6"), ExtResource("sp_7"), ExtResource("sp_8"), ExtResource("sp_9"), ExtResource("sp_10"), ExtResource("sp_11"), ExtResource("sp_12")])
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 8)

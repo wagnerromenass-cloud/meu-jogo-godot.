@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="VegetationSpecies" format=3]
+
+[ext_resource type="Material" path="res://data/vegetation/materials/bush_leaves.tres" id="1_mibb3"]
+[ext_resource type="Material" path="res://data/vegetation/materials/bush_leaves_flowering.tres" id="2_bpqfe"]
+[ext_resource type="Material" path="res://data/vegetation/materials/bush_flowers.tres" id="3_g0nxc"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Bush_Common.gltf" id="4_ma32y"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Bush_Common_Flowers.gltf" id="5_teu0a"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="6_hcpux"]
+
+[resource]
+script = ExtResource("6_hcpux")
+id = &"bushes"
+scenes = Array[PackedScene]([ExtResource("4_ma32y"), ExtResource("5_teu0a")])
+materials = {
+"Flowers": ExtResource("3_g0nxc"),
+"Leaves_NormalTree": ExtResource("2_bpqfe"),
+"Leaves_TwistedTree": ExtResource("1_mibb3")
+}
+density = 2.2
+scale_min = 0.55
+min_height_above_water = 0.4
+max_slope_degrees = 32.0
+align_to_normal = 0.3
+noise_min = 0.32
+noise_frequency = 0.04
+clearing_margin = 1.5
+visibility_end = 90.0
