@@ -15,7 +15,7 @@ if [ -d meu-jogo-godot. ]; then
   ln -sf "$HOME/.local/share/godot/$V/godot" /usr/local/bin/godot
 fi
 pip install -q "gdtoolkit==4.*" || echo "gdtoolkit nao instalado (lint opcional)"
-apt-get install -y -q mesa-vulkan-drivers xvfb || echo "renderizacao por software indisponivel"
+(apt-get update -q && apt-get install -y -q mesa-vulkan-drivers xvfb) || echo "renderizacao por software indisponivel"
 ```
 
 Resultado: `godot` no PATH, binário em `~/.local/share/godot/<versão>/godot`, `gdlint`/`gdformat` instalados.
