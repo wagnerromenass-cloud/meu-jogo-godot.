@@ -61,3 +61,13 @@ func test_all_input_actions_exist_with_desktop_binding() -> void:
 			assert_false(
 				InputMap.action_get_events(action).is_empty(), "ação sem atalho: %s" % action
 			)
+
+
+func test_physics_layer_names() -> void:
+	var expected := [
+		"world", "player", "creatures", "interactables", "structures", "camera_blockers"
+	]
+	for i in expected.size():
+		assert_eq(
+			ProjectSettings.get_setting("layer_names/3d_physics/layer_%d" % (i + 1)), expected[i]
+		)

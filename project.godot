@@ -589,6 +589,15 @@ toggle_debug={
 
 pointing/emulate_touch_from_mouse=true
 
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+3d_physics/layer_3="creatures"
+3d_physics/layer_4="interactables"
+3d_physics/layer_5="structures"
+3d_physics/layer_6="camera_blockers"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

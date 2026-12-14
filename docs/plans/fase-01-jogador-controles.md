@@ -44,7 +44,7 @@ controle no desktop), com a mesma base que o mundo aberto usará na Fase 2.
 
 ## Etapas
 - [x] 1. `JoystickMath`, `PlayerMovementConfig`, `PlayerMotor` + testes — developer/qa
-- [ ] 2. Jogador (cena, estados, física) + arena de teste + testes de integração — developer/qa
+- [x] 2. Jogador (cena, estados, física) + arena de teste + testes de integração — developer/qa
 - [ ] 3. Câmera em 3ª pessoa + testes — developer/qa
 - [ ] 4. Controles de toque (joystick, arrasto, botões, área segura) + testes — developer/qa
 - [ ] 5. `game.tscn`, `main.tscn`, screenshot, revisão, QA e entrega — qa
