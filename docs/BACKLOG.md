@@ -4,10 +4,9 @@ Formato: `- [ ] <título> — plano: docs/plans/<arquivo>.md — skill: <respons
 Roteiro completo: `docs/plans/ROADMAP.md`.
 
 ## Em andamento
-_(aguardando início da Fase 1)_
+- [ ] Fase 1 — Jogador e controles — plano: docs/plans/fase-01-jogador-controles.md — skills: developer, qa
 
 ## Próximos
-- [ ] Fase 1 — Jogador e controles
 - [ ] Fase 2 — Mundo (terreno, chunks, vegetação, lago)
 - [ ] Fase 3 — Coleta e inventário
 - [ ] Fase 4 — Sobrevivência
