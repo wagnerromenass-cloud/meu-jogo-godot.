@@ -1,6 +1,25 @@
 # Gerar o APK e testar no celular (POCO F6)
 
-O contêiner de desenvolvimento não tem Android SDK, então o APK é gerado **no seu computador**.
+## APK pronto (gerado pelo Claude no contêiner)
+`tools/export_android.sh` gera `build/floresta-perdida-debug.apk` (depuração, assinado com a chave de
+depuração do Godot). Como funciona:
+1. Templates de exportação 4.8 em `~/.local/share/godot/export_templates/4.8.stable` (baixados do GitHub).
+2. `apt install android-sdk-platform-tools android-sdk-build-tools apksigner` (+ JDK).
+3. SDK mínimo em `~/.local/share/godot/android-sdk` (caminho padrão do Godot): `platform-tools` e
+   `build-tools/36.1.0` são links para o SDK do Ubuntu; `platforms/android-36` e
+   `cmdline-tools/latest` são pastas vazias que só satisfazem a checagem do Godot. Sem Gradle o Godot
+   usa apenas `zipalign` e `apksigner`, por isso funciona; **com Gradle não funcionaria**.
+4. Exporta e confere a assinatura.
+
+### Instalar no POCO F6
+- Copie o `.apk` para o celular (cabo, Drive, Telegram…), toque nele e permita
+  **"Instalar apps desconhecidos"** para o app usado para abrir. Ou, com Depuração USB:
+  `adb install -r floresta-perdida-debug.apk`.
+- O HyperOS pode avisar que o app não é da loja/está assinado com chave de depuração — é esperado.
+- Para uma versão nova, instale por cima (mesma chave de depuração). Se trocar de computador/chave,
+  desinstale a anterior primeiro.
+
+## Gerar no seu computador (para releases e depuração com um clique)
 O projeto já traz o preset `Android` em `export_presets.cfg` (arm64-v8a, paisagem, tela cheia).
 
 ## Uma vez só (configuração)

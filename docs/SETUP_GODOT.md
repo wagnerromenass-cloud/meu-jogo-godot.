@@ -40,6 +40,7 @@ Windows/macOS: instale o Godot 4.8 normalmente e aponte os scripts para ele:
 | `tools/check.sh` | Importa o projeto, valida **todos** os `.gd` e `.tscn` e roda os testes. Código ≠ 0 em qualquer erro. |
 | `tools/check.sh --lint` | Idem + `gdlint` e `gdformat --check`. |
 | `tools/run_tests.sh [filtro]` | Só os testes (ex.: `tools/run_tests.sh inventory`). |
+| `tools/export_android.sh [saída.apk]` | Gera um APK **de depuração** (templates + SDK mínimo do Ubuntu, ver `docs/ANDROID_EXPORT.md`). Baixa ~1,35 GB de templates na primeira vez. |
 | `tools/screenshot.sh [saída.png] [frames] [cena] [LxA]` | Roda o jogo com renderização real (Vulkan Mobile via lavapipe + Xvfb) e salva o último frame. Para conferir imagem, não para medir FPS. Ex.: `1600x720` simula a proporção 20:9 do POCO F6 (usa um `override.cfg` temporário). |
 
 Comandos Godot equivalentes (para depuração manual):
@@ -67,4 +68,5 @@ Ordem de busca do binário: `GODOT_BIN` → instalação do `setup_godot.sh` →
   cai automaticamente para OpenGL (llvmpipe) — o mesmo fallback do ADR-0002.
 
 - Headless não renderiza: FPS, shaders e aparência só podem ser avaliados no editor ou no aparelho.
-- Exportar APK exige Android SDK, JDK e keystore (não instalados no ambiente em nuvem).
+- `tools/export_android.sh` gera só APK de **depuração sem Gradle**: o SDK montado usa o build-tools do
+  Ubuntu no lugar do 36.1.0 (dl.google.com é bloqueado aqui). Release assinado e Gradle: no seu computador.

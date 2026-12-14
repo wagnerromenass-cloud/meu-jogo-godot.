@@ -54,11 +54,17 @@ controle no desktop), com a mesma base que o mundo aberto usará na Fase 2.
 - [x] 4. Controles de toque (joystick, arrasto, botões, área segura) + testes — developer/qa
 - [x] 5. `game.tscn`, `main.tscn`, screenshot, revisão, QA e entrega — qa
 - [x] 6. Animações provisórias (`PlayerAnimator` + `AnimationPlayer` no nó `Visual`) e ganchos — developer/qa
-- [ ] 7. APK de depuração — developer/qa
+- [x] 7. APK de depuração (`tools/export_android.sh`) — developer/qa
 
 ## Registro
 - 2026-12-14: zona morta dupla no analógico corrigida (get_vector com deadzone 0).
 - 2026-12-14: preset Android e guia `docs/ANDROID_EXPORT.md` adiantados para o teste de toque no aparelho.
+- 2026-12-14: animações provisórias (idle/walk/run/air) por transformações do nó `Visual`; ganchos
+  `input_enabled`, `speed_multiplier`, `interact_requested`, `attack_requested` para as fases seguintes.
+- 2026-12-14: gerador da cena do jogador perdia as transformações (`reparent` fora da árvore) —
+  restaurado do backup e refeito; transformações conferidas.
+- 2026-12-14: APK de depuração gerado no contêiner (templates + SDK mínimo do Ubuntu) e verificado com
+  `apksigner`/`aapt`. Faltava ícone do projeto (erro de exportação) → `assets/icons/icon.svg`.
 
 ## Fora de escopo
 Interação real (Fase 3), ataque real (Fase 7), modelo e animações finais (Fase 9), HUD de status (Fase 4).
