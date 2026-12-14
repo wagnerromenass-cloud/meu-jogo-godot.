@@ -13,8 +13,11 @@ const WIND_UPDATE_INTERVAL := 0.1
 @export_range(0.0, 24.0) var fixed_hour: float = 10.0
 @export var base_wind_strength: float = 1.0
 @export var wind_direction: Vector2 = Vector2(1.0, 0.35)
+## Preenchimento de luz das copas (fração do albedo) com luz ambiente máxima.
+@export var foliage_fill: float = 0.18
 
 var current_hour: float = -1.0
+var current_foliage_fill: float = 0.0
 
 var _wind_timer: float = 0.0
 var _sky_material: ShaderMaterial
@@ -81,6 +84,8 @@ func set_hour(hour: float) -> void:
 	_sky_material.set_shader_parameter(&"cloud_shadow", top.lerp(horizon, 0.5).darkened(0.25))
 
 	env.ambient_light_energy = curve.sample_value(curve.ambient_energy, hour, 1.0)
+	current_foliage_fill = foliage_fill * env.ambient_light_energy * (1.0 - night * 0.8)
+	RenderingServer.global_shader_parameter_set(&"foliage_fill", current_foliage_fill)
 	env.fog_light_color = curve.sample_color(curve.fog_color, hour, horizon)
 	env.fog_density = curve.sample_value(curve.fog_density, hour, 0.004)
 	env.fog_height_density = curve.sample_value(curve.fog_height_density, hour, 0.0)

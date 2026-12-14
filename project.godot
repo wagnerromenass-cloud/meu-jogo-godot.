@@ -613,6 +613,10 @@ wind_strength={
 "type": "float",
 "value": 1.0
 }
+foliage_fill={
+"type": "float",
+"value": 0.15
+}
 
 [rendering]
 

@@ -1,18 +1,16 @@
 [gd_resource type="Resource" script_class="VegetationSpecies" format=3]
 
-[ext_resource type="Material" path="res://data/vegetation/materials/pebbles.tres" id="1_dbyid"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Pebble_Round_1.gltf" id="2_dc172"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Pebble_Round_3.gltf" id="3_8vexv"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Pebble_Square_1.gltf" id="4_cgsav"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Pebble_Square_4.gltf" id="5_gco1l"]
-[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="6_1ui4p"]
+[ext_resource type="Material" path="res://data/vegetation/materials/pebbles.tres" id="1_urlks"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Pebble_Round_3.gltf" id="2_drq4a"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Pebble_Square_1.gltf" id="3_dbyid"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="4_dc172"]
 
 [resource]
-script = ExtResource("6_1ui4p")
+script = ExtResource("4_dc172")
 id = &"pebbles"
-scenes = Array[PackedScene]([ExtResource("2_dc172"), ExtResource("3_8vexv"), ExtResource("4_cgsav"), ExtResource("5_gco1l")])
+scenes = Array[PackedScene]([ExtResource("2_drq4a"), ExtResource("3_dbyid")])
 materials = {
-"PathRocks": ExtResource("1_dbyid")
+"PathRocks": ExtResource("1_urlks")
 }
 density = 3.0
 scale_min = 0.6

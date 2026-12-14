@@ -8,7 +8,7 @@
 script = ExtResource("3_xprs7")
 id = &"grass_carpet"
 meshes = Array[Mesh]([ExtResource("1_b621k"), ExtResource("2_1u37i")])
-density = 320.0
+density = 260.0
 scale_min = 0.7
 scale_max = 1.25
 min_height_above_water = 0.2

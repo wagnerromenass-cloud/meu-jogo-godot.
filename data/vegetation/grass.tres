@@ -1,18 +1,16 @@
 [gd_resource type="Resource" script_class="VegetationSpecies" format=3]
 
-[ext_resource type="Material" path="res://data/vegetation/materials/grass.tres" id="1_hc38v"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Grass_Common_Short.gltf" id="2_jdyp1"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Grass_Common_Tall.gltf" id="3_cyrw5"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Grass_Wispy_Short.gltf" id="4_fm1gh"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Grass_Wispy_Tall.gltf" id="5_kwivm"]
-[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="6_xxc5o"]
+[ext_resource type="Material" path="res://data/vegetation/materials/grass.tres" id="1_6sskn"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Grass_Common_Tall.gltf" id="2_ag37d"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Grass_Wispy_Tall.gltf" id="3_hc38v"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="4_jdyp1"]
 
 [resource]
-script = ExtResource("6_xxc5o")
+script = ExtResource("4_jdyp1")
 id = &"grass"
-scenes = Array[PackedScene]([ExtResource("2_jdyp1"), ExtResource("3_cyrw5"), ExtResource("4_fm1gh"), ExtResource("5_kwivm")])
+scenes = Array[PackedScene]([ExtResource("2_ag37d"), ExtResource("3_hc38v")])
 materials = {
-"Grass": ExtResource("1_hc38v")
+"Grass": ExtResource("1_6sskn")
 }
 density = 14.0
 scale_min = 0.28

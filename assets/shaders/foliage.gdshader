@@ -22,6 +22,9 @@ uniform float roughness = 0.85;
 // Os modelos da Quaternius trazem oclusão em cinza na cor do vértice (base escura).
 uniform float vertex_ao = 1.0;
 
+// Luz que "atravessa" a copa no lado da sombra (definida por Atmosphere conforme a hora).
+global uniform float foliage_fill;
+
 varying vec3 instance_color;
 varying vec3 sphere_normal;
 
@@ -47,4 +50,5 @@ void fragment() {
 	NORMAL = normalize(mix(NORMAL, sphere, normal_spherize));
 	ROUGHNESS = roughness;
 	BACKLIGHT = backlight_color;
+	EMISSION = ALBEDO * foliage_fill;
 }

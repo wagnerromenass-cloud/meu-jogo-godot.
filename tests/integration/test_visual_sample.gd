@@ -12,7 +12,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
-	Settings.set_quality(Settings.DEFAULT_QUALITY)
+	Settings.set_quality(Settings.DEFAULT_QUALITY, false)
 	_sample.free()
 
 
@@ -45,9 +45,9 @@ func test_player_lands_on_terrain_at_spawn() -> void:
 
 
 func test_quality_change_updates_water_and_vegetation() -> void:
-	Settings.set_quality(&"high")
+	Settings.set_quality(&"high", false)
 	var high_count := _sample.vegetation.instance_count
-	Settings.set_quality(&"economy")
+	Settings.set_quality(&"economy", false)
 	assert_eq(int(_sample.water_material.get_shader_parameter(&"quality")), 0)
 	assert_true(_sample.vegetation.instance_count < high_count)
 
@@ -68,11 +68,22 @@ func test_atmosphere_follows_hour() -> void:
 	assert_true(atm.sun.global_transform.basis.z.y > 0.8)
 
 
+func test_foliage_fill_is_weaker_at_night() -> void:
+	var atm := _sample.atmosphere
+	atm.follow_world_clock = false
+	atm.set_hour(12.0)
+	var day_fill := atm.current_foliage_fill
+	atm.set_hour(1.0)
+	var night_fill := atm.current_foliage_fill
+	assert_true(day_fill > 0.05, "copas recebem preenchimento de dia")
+	assert_true(night_fill < day_fill * 0.5, "preenchimento cai à noite")
+
+
 func test_atmosphere_applies_preset() -> void:
 	var atm := _sample.atmosphere
-	Settings.set_quality(&"economy")
+	Settings.set_quality(&"economy", false)
 	assert_false(atm.sun.shadow_enabled)
 	assert_false(atm.environment.environment.glow_enabled)
-	Settings.set_quality(&"high")
+	Settings.set_quality(&"high", false)
 	assert_true(atm.sun.shadow_enabled)
 	assert_almost_eq(atm.sun.directional_shadow_max_distance, 50.0, 0.01)

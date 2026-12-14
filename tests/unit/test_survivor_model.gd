@@ -70,3 +70,10 @@ static func _has_color(list: Array[Color], color: Color) -> bool:
 		if absf(c.r - color.r) + absf(c.g - color.g) + absf(c.b - color.b) < 0.02:
 			return true
 	return false
+
+
+func test_aliases_point_to_the_right_pack_animations() -> void:
+	var player := _model.animation_player
+	var expected := {&"idle": &"Idle", &"walk": &"Walk", &"run": &"Jog_Fwd", &"air": &"Jump"}
+	for alias: StringName in expected:
+		assert_eq(player.get_animation(alias), player.get_animation(expected[alias]), "%s" % alias)

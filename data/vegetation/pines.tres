@@ -1,20 +1,19 @@
 [gd_resource type="Resource" script_class="VegetationSpecies" format=3]
 
-[ext_resource type="Material" path="res://data/vegetation/materials/bark_common.tres" id="1_gnnlb"]
-[ext_resource type="Material" path="res://data/vegetation/materials/leaves_pine.tres" id="2_ocukb"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Pine_1.gltf" id="3_vbrnh"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Pine_2.gltf" id="4_x6aqq"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Pine_4.gltf" id="5_to1io"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Pine_5.gltf" id="6_81bo6"]
-[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="7_8y4pb"]
+[ext_resource type="Material" path="res://data/vegetation/materials/bark_common.tres" id="1_qu3uy"]
+[ext_resource type="Material" path="res://data/vegetation/materials/leaves_pine.tres" id="2_gnnlb"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Pine_1.gltf" id="3_ocukb"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Pine_4.gltf" id="4_vbrnh"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Pine_5.gltf" id="5_x6aqq"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="6_to1io"]
 
 [resource]
-script = ExtResource("7_8y4pb")
+script = ExtResource("6_to1io")
 id = &"pines"
-scenes = Array[PackedScene]([ExtResource("3_vbrnh"), ExtResource("4_x6aqq"), ExtResource("5_to1io"), ExtResource("6_81bo6")])
+scenes = Array[PackedScene]([ExtResource("3_ocukb"), ExtResource("4_vbrnh"), ExtResource("5_x6aqq")])
 materials = {
-"Bark_NormalTree": ExtResource("1_gnnlb"),
-"Leaves_Pine": ExtResource("2_ocukb")
+"Bark_NormalTree": ExtResource("1_qu3uy"),
+"Leaves_Pine": ExtResource("2_gnnlb")
 }
 density = 0.8
 scale_min = 0.9

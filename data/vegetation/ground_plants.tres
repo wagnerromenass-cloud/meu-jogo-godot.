@@ -1,18 +1,16 @@
 [gd_resource type="Resource" script_class="VegetationSpecies" format=3]
 
-[ext_resource type="Material" path="res://data/vegetation/materials/small_leaves.tres" id="1_fdq7w"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Clover_1.gltf" id="2_kufq2"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Clover_2.gltf" id="3_h7aop"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Plant_1.gltf" id="4_2n8lb"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Plant_7.gltf" id="5_4str5"]
-[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="6_4780l"]
+[ext_resource type="Material" path="res://data/vegetation/materials/small_leaves.tres" id="1_3u7s6"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Clover_2.gltf" id="2_oa5fi"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Plant_1.gltf" id="3_fdq7w"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="4_kufq2"]
 
 [resource]
-script = ExtResource("6_4780l")
+script = ExtResource("4_kufq2")
 id = &"ground_plants"
-scenes = Array[PackedScene]([ExtResource("2_kufq2"), ExtResource("3_h7aop"), ExtResource("4_2n8lb"), ExtResource("5_4str5")])
+scenes = Array[PackedScene]([ExtResource("2_oa5fi"), ExtResource("3_fdq7w")])
 materials = {
-"Leaves": ExtResource("1_fdq7w")
+"Leaves": ExtResource("1_3u7s6")
 }
 density = 4.0
 scale_min = 0.3

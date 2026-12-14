@@ -9,9 +9,9 @@ signal built(instance_count: int)
 
 @export var species: Array[VegetationSpecies] = []
 ## Lado das células (m). Células maiores = menos draw calls; menores = recorte mais fino.
-@export var cell_size: float = 32.0
+@export var cell_size: float = 48.0
 ## Células de detalhe (grama/flores) são menores: somem mais cedo e recortam melhor.
-@export var detail_cell_size: float = 16.0
+@export var detail_cell_size: float = 32.0
 
 var instance_count: int = 0
 
@@ -68,11 +68,17 @@ func _build_species(s: VegetationSpecies, preset: QualityPreset) -> void:
 			var cell := Rect2(_area.position + Vector2(cx, cz) * size, Vector2(size, size))
 			cell = cell.intersection(_area)
 			var result := _scatter.scatter(s, cell, density_for(s, preset))
-			_add_cell(meshes, result, distance, shadows, "%s_%d_%d" % [s.id, cx, cz])
+			var center := Vector3(cell.get_center().x, 0.0, cell.get_center().y)
+			_add_cell(meshes, result, center, distance, shadows, "%s_%d_%d" % [s.id, cx, cz])
 
 
 func _add_cell(
-	meshes: Array[Mesh], result: Dictionary, distance: float, shadows: bool, cell_name: String
+	meshes: Array[Mesh],
+	result: Dictionary,
+	center: Vector3,
+	distance: float,
+	shadows: bool,
+	cell_name: String
 ) -> void:
 	var transforms: Array[Transform3D] = result["transforms"]
 	var variants: PackedInt32Array = result["variants"]
@@ -87,11 +93,13 @@ func _add_cell(
 		var k := 0
 		for i in transforms.size():
 			if variants[i] == v:
-				mm.set_instance_transform(k, transforms[i])
+				mm.set_instance_transform(k, transforms[i].translated(-center))
 				k += 1
 		var mmi := MultiMeshInstance3D.new()
 		mmi.name = "%s_v%d" % [cell_name, v]
 		mmi.multimesh = mm
+		# Nó no centro da célula: a distância de visibilidade é medida a partir dele.
+		mmi.position = center
 		mmi.visibility_range_end = distance
 		mmi.visibility_range_end_margin = distance * 0.1
 		mmi.cast_shadow = (

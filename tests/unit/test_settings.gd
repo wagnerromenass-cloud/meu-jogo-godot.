@@ -101,3 +101,12 @@ func test_medium_is_the_reference_for_poco_f6() -> void:
 	assert_true(medium.shadows_enabled)
 	assert_almost_eq(medium.shadow_distance, 35.0, 0.01)
 	assert_almost_eq(medium.scaling_3d_scale, 0.75, 0.001)
+
+
+func test_set_quality_without_persist_keeps_file() -> void:
+	assert_true(_settings.set_quality(&"low"))
+	assert_true(_settings.set_quality(&"high", false))
+	var cfg := ConfigFile.new()
+	assert_eq(cfg.load(_settings.settings_path), OK)
+	assert_eq(cfg.get_value("graphics", "quality"), "low", "arquivo não muda")
+	assert_eq(_settings.quality_id, &"high", "mas o preset em uso muda")

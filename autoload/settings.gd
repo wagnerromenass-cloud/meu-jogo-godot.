@@ -28,12 +28,14 @@ func _ready() -> void:
 
 
 ## Troca o preset de qualidade. Retorna false se o id não existir.
-func set_quality(id: StringName) -> bool:
+## `persist = false` não grava a preferência (ferramentas de captura e testes).
+func set_quality(id: StringName, persist: bool = true) -> bool:
 	if not PRESETS.has(id):
 		return false
 	quality_id = id
 	apply_quality()
-	save_settings()
+	if persist:
+		save_settings()
 	quality_changed.emit(get_preset())
 	return true
 

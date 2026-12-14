@@ -4,7 +4,7 @@ extends RefCounted
 ## denso perto do jogador. Cor por vértice (base escura → ponta clara); normais puxadas para
 ## cima para iluminação macia e uniforme (truque comum de grama estilizada).
 
-const SEGMENTS := 2
+const SEGMENTS := 1
 
 
 static func build(
