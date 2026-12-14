@@ -129,7 +129,7 @@ funcionalidade precisar delas.
 - Draw calls < 100 por frame em 2D (< 150 em 3D); usar atlas, `TileMapLayer` e `MultiMeshInstance` para repetição.
 - Memória de textura < 256 MB; texturas com compressão ETC2/ASTC; tamanhos potência de 2 quando possível.
 - No máximo uma luz direcional com sombra curta (≈35 m, 2 splits); sem SSAO/SSR/SSIL/volumétricos.
-- FPS travado em 60 (modo Economia 30); escala 3D com FSR 1 (70–75%), UI em resolução nativa.
+- FPS travado em 60 (modo Economia 30); escala 3D bilinear (70–75%; FSR 1 não existe no renderizador Mobile), UI em resolução nativa.
 - Física: formas simples (cápsula, caixa, cilindro, `HeightMapShape3D`), colisores só perto do jogador; desativar `process`/`physics_process` de nós fora da tela
   (`VisibleOnScreenEnabler2D/3D`).
 - Mundo grande = streaming por *chunks*; nunca carregar o mapa inteiro de uma vez.

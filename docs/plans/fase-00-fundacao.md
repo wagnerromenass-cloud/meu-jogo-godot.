@@ -9,7 +9,7 @@ Deixar o projeto pronto para receber o jogo 3D: renderizador e física corretos 
 serviços globais (autoloads) testados, cena principal e uma tela de depuração de desempenho.
 
 ## Critérios de aceitação
-1. `project.godot` usa renderizador Mobile com fallback OpenGL, Jolt, FPS máx. 60, FSR 1 a 75% — **teste automatizado** (leitura de ProjectSettings).
+1. `project.godot` usa renderizador Mobile com fallback OpenGL, Jolt, FPS máx. 60, escala 3D bilinear a 75% (FSR 1 indisponível no Mobile — ver ADR-0002) — **teste automatizado** (leitura de ProjectSettings).
 2. Todas as ações do InputMap (ARCHITECTURE §10) existem e têm atalho de teclado/mouse para desenvolvimento — **teste automatizado**.
 3. Autoloads `EventBus`, `Settings`, `GameState`, `WorldClock`, `SaveManager` carregam na ordem prevista — **teste automatizado**.
 4. `Settings` aplica e persiste o preset de qualidade (Baixo/Médio/Alto/Economia) — **teste automatizado**.
@@ -31,7 +31,7 @@ serviços globais (autoloads) testados, cena principal e uma tela de depuração
 - Main trata `NOTIFICATION_APPLICATION_PAUSED` delegando ao `SaveManager` (implementação completa na Fase 8).
 
 ## Etapas
-- [ ] 1. ADR-0002 + `project.godot` (renderer, Jolt, FPS, escala 3D, InputMap) + teste de configuração — developer
+- [x] 1. ADR-0002 + `project.godot` (renderer, Jolt, FPS, escala 3D, InputMap) + teste de configuração — developer
 - [ ] 2. `QualityPreset` + `Settings` + presets `.tres` + testes — developer
 - [ ] 3. `EventBus`, `GameState`, `WorldClock` (núcleo), `SaveManager` (núcleo) + testes — developer/qa
 - [ ] 4. `main.tscn`, overlay de depuração + teste de integração — developer/qa

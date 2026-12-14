@@ -65,7 +65,7 @@ Ordem de carregamento: EventBus → Settings → GameState → WorldClock → Sa
 | Draw calls / triângulos | < 150 / < 300 mil |
 | RAM / APK | < 1 GB / < 150 MB |
 
-Técnicas: FSR 1 a 70–75% com UI nativa; qualidade adaptativa (média > 18 ms por 5 s → reduz escala);
+Técnicas: escala 3D bilinear a 70–75% com UI nativa (FSR 1 não existe no renderizador Mobile — ADR-0002); qualidade adaptativa (média > 18 ms por 5 s → reduz escala);
 textura de paleta única; MultiMesh; LOD automático; uma luz direcional com sombra curta (35 m, 2 splits),
 desligada à noite; luzes de fogueira sem sombra (máx. 4); sem SSAO/SSR/SSIL/volumétricos; céu por shader
 simples sem reflexos em tempo real; Jolt com colisores só perto do jogador; IA a 5 Hz defasada;

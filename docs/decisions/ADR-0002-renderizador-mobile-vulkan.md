@@ -11,7 +11,10 @@ O jogo aprovado ("Floresta Perdida") é 3D de mundo aberto, e o aparelho de refe
 ## Decisão
 - `rendering/renderer/rendering_method = "mobile"` (Vulkan).
 - `rendering/rendering_device/fallback_to_opengl3 = true`: aparelhos sem Vulkan usam Compatibility.
-- Redimensionamento 3D com FSR 1 a 75% (ajustável por preset de qualidade); UI em resolução nativa.
+- Redimensionamento 3D **bilinear** a 75% (ajustável por preset de qualidade); UI em resolução nativa.
+  *Correção (Fase 0):* o Godot 4.8 avisa "FSR1 3D scaling is only available when using the Forward+ renderer";
+  por isso o FSR 1 previsto no planejamento foi trocado por bilinear. Nitidez extra, se necessária, virá de
+  ajuste de escala por preset, não de FSR.
 - Física 3D com Jolt.
 
 ## Alternativas consideradas

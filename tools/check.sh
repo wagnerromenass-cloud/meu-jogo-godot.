@@ -21,6 +21,7 @@ GODOT="$(resolve_godot)" || { echo "Godot não encontrado. Rode tools/setup_godo
 echo "Godot: $GODOT ($("$GODOT" --version 2>/dev/null | head -n1))"
 
 FAILED=()
+WARNINGS=()
 LOG="$(mktemp)"
 trap 'rm -f "$LOG"' EXIT
 
@@ -37,6 +38,9 @@ step() {
   cat "$LOG"
   local errs
   errs="$(engine_errors)"
+  while IFS= read -r w; do
+    [[ -n "$w" ]] && WARNINGS+=("[$label] $w")
+  done < <(grep -E "^WARNING:" "$LOG" || true)
   if [[ $status -ne 0 || -n "$errs" ]]; then
     echo "✗ $label falhou (código $status)"
     FAILED+=("$label")
@@ -63,6 +67,11 @@ if [[ $RUN_LINT -eq 1 ]]; then
 fi
 
 echo ""
+if [[ ${#WARNINGS[@]} -gt 0 ]]; then
+  echo "⚠ ${#WARNINGS[@]} aviso(s) do motor — revise (aviso novo conta como problema):"
+  printf '  %s\n' "${WARNINGS[@]}"
+  echo ""
+fi
 if [[ ${#FAILED[@]} -eq 0 ]]; then
   echo "══ CHECK OK ══"
   exit 0

@@ -72,7 +72,7 @@ para esconder o limite de visão. Áudio ambiente (floresta dia/noite), passos, 
 pesca, agricultura, minimapa.
 
 ## 10. Metas de desempenho (POCO F6)
-60 FPS travado (modo Economia a 30), ≤ 150 draw calls, < 300 mil triângulos visíveis, < 1 GB de RAM,
+60 FPS travado (modo Economia a 30), escala 3D a 75%, ≤ 150 draw calls, < 300 mil triângulos visíveis, < 1 GB de RAM,
 APK < 150 MB. Detalhes em `docs/ARCHITECTURE.md` §8.
 
 ## 11. Riscos
