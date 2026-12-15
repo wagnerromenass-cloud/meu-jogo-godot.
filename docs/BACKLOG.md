@@ -4,7 +4,7 @@ Formato: `- [ ] <título> — plano: docs/plans/<arquivo>.md — skill: <respons
 Roteiro completo: `docs/plans/ROADMAP.md`.
 
 ## Em andamento
-- [ ] Etapa 2.1 — Realismo: ambiente — plano: docs/plans/fase-02-1-realismo-ambiente.md — skills: architect, world-designer, developer, qa
+- [ ] Etapa 2.1 — Realismo: ambiente — plano: docs/plans/fase-02-1-realismo-ambiente.md — QA: docs/qa/2026-12-15-fase-02-1.md — **aguardando medição no POCO F6** — skills: architect, world-designer, developer, qa
 
 ## Próximos
 - [ ] Etapa 2.2 — Realismo: personagem (MPFB/MakeHuman, retargeting) — skills: developer, qa

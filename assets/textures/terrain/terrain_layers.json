@@ -1,0 +1,42 @@
+{
+  "forest_ground": {
+    "source": "forest_ground_04",
+    "mean_albedo": [
+      106.3,
+      89.8,
+      67.7
+    ]
+  },
+  "needles": {
+    "source": "forest_leaves_04",
+    "mean_albedo": [
+      129.6,
+      94.9,
+      58.9
+    ]
+  },
+  "grass": {
+    "source": "leafy_grass",
+    "mean_albedo": [
+      151.0,
+      131.3,
+      89.1
+    ]
+  },
+  "rock": {
+    "source": "rock_face_03",
+    "mean_albedo": [
+      130.9,
+      104.9,
+      80.4
+    ]
+  },
+  "mud": {
+    "source": "brown_mud_02",
+    "mean_albedo": [
+      77.0,
+      68.2,
+      55.0
+    ]
+  }
+}

@@ -1,25 +1,35 @@
 [gd_resource type="Resource" script_class="VegetationSpecies" format=3]
 
-[ext_resource type="Material" path="res://data/vegetation/materials/rocks.tres" id="1_nnxv8"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Rock_Medium_1.gltf" id="2_nk684"]
-[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/stylized_nature_megakit/Rock_Medium_3.gltf" id="3_jwioe"]
-[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="4_ck6u5"]
+[ext_resource type="Material" path="res://data/vegetation/materials/rock_moss_set_01.tres" id="1_ck6u5"]
+[ext_resource type="Material" path="res://data/vegetation/materials/rock_moss_set_02.tres" id="2_buhgs"]
+[ext_resource type="Material" path="res://data/vegetation/materials/stone_01.tres" id="3_kcvj7"]
+[ext_resource type="PackedScene" path="res://assets/models/rocks/rock_moss_set_01/rock_moss_set_01.glb" id="4_des71"]
+[ext_resource type="PackedScene" path="res://assets/models/rocks/rock_moss_set_02/rock_moss_set_02.glb" id="5_gs5up"]
+[ext_resource type="PackedScene" path="res://assets/models/rocks/stone_01/stone_01.glb" id="6_k1rab"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="7_fef2h"]
 
 [resource]
-script = ExtResource("4_ck6u5")
+script = ExtResource("7_fef2h")
 id = &"rocks"
-scenes = Array[PackedScene]([ExtResource("2_nk684"), ExtResource("3_jwioe")])
+scenes = Array[PackedScene]([ExtResource("4_des71"), ExtResource("5_gs5up"), ExtResource("6_k1rab")])
 materials = {
-"Rocks": ExtResource("1_nnxv8")
+"rock_moss_set_01": ExtResource("1_ck6u5"),
+"rock_moss_set_02": ExtResource("2_buhgs"),
+"stone_01": ExtResource("3_kcvj7")
 }
-density = 0.3
-scale_min = 0.35
-scale_max = 1.4
-min_height_above_water = -1.5
-max_height = 60.0
-max_slope_degrees = 50.0
+density = 0.9
+scale_min = 0.7
+scale_max = 2.2
+min_height_above_water = -1.0
+max_height = 40.0
+max_slope_degrees = 60.0
 align_to_normal = 0.7
-sink = 0.3
-clearing_margin = 2.0
+noise_min = 0.45
+noise_frequency = 0.025
+sink = 0.2
+clearing_margin = 1.0
 cast_shadow = true
 visibility_end = 160.0
+lod1_distance = 30.0
+impostor_sizes = PackedVector2Array()
+impostor_rows = PackedInt32Array()

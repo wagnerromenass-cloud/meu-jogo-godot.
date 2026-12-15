@@ -1,0 +1,58 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/terrain_forest.gdshader" id="1_3v2nn"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain/grass_albedo.png" id="2_amvtp"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain/grass_nrao.png" id="3_3rfbd"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain/forest_ground_albedo.png" id="4_j6suv"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain/forest_ground_nrao.png" id="5_vol0l"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain/mud_albedo.png" id="6_d5wxg"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain/mud_nrao.png" id="7_remsx"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain/needles_albedo.png" id="8_ofkjx"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain/needles_nrao.png" id="9_50ier"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain/rock_albedo.png" id="10_xaefu"]
+[ext_resource type="Texture2D" path="res://assets/textures/terrain/rock_nrao.png" id="11_pwip1"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ifc62"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_34gcp"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_ifc62")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_3v2nn")
+shader_parameter/ground_albedo = ExtResource("4_j6suv")
+shader_parameter/ground_nrao = ExtResource("5_vol0l")
+shader_parameter/needles_albedo = ExtResource("8_ofkjx")
+shader_parameter/needles_nrao = ExtResource("9_50ier")
+shader_parameter/grass_albedo = ExtResource("2_amvtp")
+shader_parameter/grass_nrao = ExtResource("3_3rfbd")
+shader_parameter/rock_albedo = ExtResource("10_xaefu")
+shader_parameter/rock_nrao = ExtResource("11_pwip1")
+shader_parameter/mud_albedo = ExtResource("6_d5wxg")
+shader_parameter/mud_nrao = ExtResource("7_remsx")
+shader_parameter/macro_noise = SubResource("NoiseTexture2D_34gcp")
+shader_parameter/mask_rect = null
+shader_parameter/ground_size = null
+shader_parameter/needles_size = null
+shader_parameter/grass_size = null
+shader_parameter/rock_size = null
+shader_parameter/mud_size = null
+shader_parameter/macro_scale = null
+shader_parameter/ground_tint = null
+shader_parameter/needles_tint = Color(0.62, 0.58, 0.52, 1)
+shader_parameter/grass_tint = Color(0.62, 0.74, 0.46, 1)
+shader_parameter/rock_tint = null
+shader_parameter/mud_tint = null
+shader_parameter/water_level = null
+shader_parameter/shore_height = null
+shader_parameter/rock_slope_start = null
+shader_parameter/rock_slope_end = null
+shader_parameter/rock_height = null
+shader_parameter/grass_amount = null
+shader_parameter/canopy_ao = null
+shader_parameter/normal_strength = null

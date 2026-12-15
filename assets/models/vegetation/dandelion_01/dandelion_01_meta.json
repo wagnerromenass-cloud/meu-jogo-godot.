@@ -1,0 +1,22 @@
+{
+  "id": "dandelion_01",
+  "kind": "plant",
+  "variants": [
+    {
+      "height": 0.164,
+      "triangles_source": 23542,
+      "triangles": [
+        600,
+        169
+      ]
+    },
+    {
+      "height": 0.114,
+      "triangles_source": 23358,
+      "triangles": [
+        600,
+        160
+      ]
+    }
+  ]
+}

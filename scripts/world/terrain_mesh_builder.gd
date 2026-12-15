@@ -61,6 +61,28 @@ static func build_mesh(
 	return mesh
 
 
+## Altura da malha de `build_mesh` (grade de `spacing` m a partir de `origin`) num ponto: segue
+## os mesmos dois triângulos por célula, então coincide com o que se vê, não com o terreno exato.
+static func mesh_height_at(
+	generator: TerrainGenerator, origin: Vector2, spacing: float, x: float, z: float
+) -> float:
+	var gx := (x - origin.x) / spacing
+	var gz := (z - origin.y) / spacing
+	var col := floorf(gx)
+	var row := floorf(gz)
+	var fx := gx - col
+	var fz := gz - row
+	var x0 := origin.x + col * spacing
+	var z0 := origin.y + row * spacing
+	var hb := generator.height_at(x0 + spacing, z0)
+	var hc := generator.height_at(x0, z0 + spacing)
+	if fx + fz <= 1.0:
+		var ha := generator.height_at(x0, z0)
+		return ha + (hb - ha) * fx + (hc - ha) * fz
+	var hd := generator.height_at(x0 + spacing, z0 + spacing)
+	return hd + (hc - hd) * (1.0 - fx) + (hb - hd) * (1.0 - fz)
+
+
 ## HeightMapShape3D da área quadrada `size` centrada em `center` (x, z), resolução 1 m por amostra
 ## multiplicada por `spacing` (o nó dono deve ter escala (spacing, 1, spacing)).
 static func build_collision(

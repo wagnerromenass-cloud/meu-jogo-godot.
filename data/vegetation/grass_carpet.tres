@@ -1,21 +1,24 @@
 [gd_resource type="Resource" script_class="VegetationSpecies" format=3]
 
-[ext_resource type="ArrayMesh" path="res://data/vegetation/meshes/grass_tuft_0.tres" id="1_b621k"]
-[ext_resource type="ArrayMesh" path="res://data/vegetation/meshes/grass_tuft_1.tres" id="2_1u37i"]
-[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="3_xprs7"]
+[ext_resource type="ArrayMesh" path="res://data/vegetation/meshes/grass_photo_0.tres" id="1_1u37i"]
+[ext_resource type="ArrayMesh" path="res://data/vegetation/meshes/grass_photo_1.tres" id="2_xprs7"]
+[ext_resource type="ArrayMesh" path="res://data/vegetation/meshes/grass_photo_2.tres" id="3_7ms8i"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="4_6psph"]
 
 [resource]
-script = ExtResource("3_xprs7")
+script = ExtResource("4_6psph")
 id = &"grass_carpet"
-meshes = Array[Mesh]([ExtResource("1_b621k"), ExtResource("2_1u37i")])
-density = 260.0
-scale_min = 0.7
+meshes = Array[Mesh]([ExtResource("1_1u37i"), ExtResource("2_xprs7"), ExtResource("3_7ms8i")])
+density = 150.0
+scale_min = 0.75
 scale_max = 1.25
 min_height_above_water = 0.2
 max_height = 34.0
 max_slope_degrees = 40.0
 align_to_normal = 0.6
-noise_min = 0.12
+noise_min = 0.1
 noise_frequency = 0.04
 sink = 0.02
 is_detail = true
+impostor_sizes = PackedVector2Array()
+impostor_rows = PackedInt32Array()

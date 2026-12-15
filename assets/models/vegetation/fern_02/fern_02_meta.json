@@ -1,0 +1,30 @@
+{
+  "id": "fern_02",
+  "kind": "plant",
+  "variants": [
+    {
+      "height": 0.428,
+      "triangles_source": 2384,
+      "triangles": [
+        600,
+        160
+      ]
+    },
+    {
+      "height": 0.349,
+      "triangles_source": 2248,
+      "triangles": [
+        599,
+        160
+      ]
+    },
+    {
+      "height": 0.213,
+      "triangles_source": 816,
+      "triangles": [
+        599,
+        160
+      ]
+    }
+  ]
+}

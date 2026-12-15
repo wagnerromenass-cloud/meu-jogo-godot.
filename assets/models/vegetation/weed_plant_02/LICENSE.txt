@@ -1,0 +1,3 @@
+Fonte: Poly Haven (https://polyhaven.com) — weed_plant_02
+Licença: CC0 1.0 Universal (domínio público). Crédito opcional: Poly Haven.
+Convertido para o jogo por tools/art/ (decimação, LOD, empacotamento de texturas).

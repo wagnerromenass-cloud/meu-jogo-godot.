@@ -1,0 +1,30 @@
+{
+  "id": "dry_branches_medium_01",
+  "kind": "solid",
+  "variants": [
+    {
+      "height": 0.341,
+      "triangles_source": 5933,
+      "triangles": [
+        600,
+        358
+      ]
+    },
+    {
+      "height": 0.143,
+      "triangles_source": 5616,
+      "triangles": [
+        599,
+        160
+      ]
+    },
+    {
+      "height": 0.142,
+      "triangles_source": 5254,
+      "triangles": [
+        599,
+        159
+      ]
+    }
+  ]
+}

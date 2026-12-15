@@ -23,21 +23,36 @@ Direção de arte atual: **realismo** (ADR-0004). Padrões: `docs/ART_STANDARDS.
 | OpenGameArt (CC0 verificados um a um) | CC0 | cervos com *rig* e animação (autor CDmir); lobo a localizar | 7 | liberada |
 | Kenney | CC0 | ícones e elementos de interface (não modelos 3D do mundo) | 3, 6, 8 | liberada |
 
-Os pacotes da Quaternius abaixo (estilo da etapa 2.0) serão substituídos espécie por espécie
-a partir da etapa 2.1.
+## No projeto — arte realista (etapa 2.1)
+Fonte de todos: **Poly Haven** (https://polyhaven.com), **CC0 1.0**; creditamos "Poly Haven" na tela
+de créditos. Convertidos por `tools/art/` (Blender como módulo Python; ver `docs/SETUP_GODOT.md`):
+decimação, LOD feito à mão, cartões de folhagem, impostores, empacotamento de texturas. Cada pasta
+tem `LICENSE.txt`. Recursos Godot gerados por `tools/art/build_realistic_resources.gd`.
 
-Todos os recursos abaixo são **CC0 1.0** (domínio público): uso comercial livre, sem exigir crédito.
-Mesmo assim, creditamos os autores na tela de créditos do jogo.
-Para baixar novamente: `tools/fetch_assets.sh` (idempotente). Cada pasta tem o `LICENSE.txt` original.
+| Asset(s) Poly Haven | Pasta | Conversão | Baixado em |
+|---|---|---|---|
+| fir_tree_01 (3 abetos) | `assets/models/vegetation/fir/` | madeira decimada + bake (atlas 2048), agulhas → cartões com atlas de 4 ramos reais, impostor 8 vistas, LOD0/LOD1 | 2026-12-14 |
+| fern_02, shrub_02, shrub_04, nettle_plant, weed_plant_02, dandelion_01 | `assets/models/vegetation/<id>/` | LOD0/LOD1 decimados, albedo com alfa, normal, ORM | 2026-12-14 |
+| tree_stump_01/02, dead_tree_trunk, dry_branches_medium_01 | `assets/models/vegetation/<id>/` | idem (sólidos) | 2026-12-14 |
+| rock_moss_set_01/02, stone_01 | `assets/models/rocks/<id>/` | idem; ORM montado da rugosidade quando falta `arm` | 2026-12-14 |
+| grass_medium_01, grass_medium_02 (texturas das lâminas) | `assets/models/vegetation/grass/` | atlas de lâminas e de touceiras recortadas da foto | 2026-12-14 |
+| forest_ground_04, forest_leaves_04, leafy_grass, rock_face_03, brown_mud_02 | `assets/textures/terrain/` | 1024 px; NRAO = normal XY + rugosidade + AO | 2026-12-14 |
+
+## No projeto — outros
+Para baixar novamente: `tools/fetch_assets.sh` (idempotente). A pasta tem o `LICENSE.txt` original.
 
 | Pacote | Autor | Origem | Licença | Pasta | Baixado em | Alterações |
 |---|---|---|---|---|---|---|
-| Stylized Nature MegaKit (Standard) | Quaternius | https://quaternius.com/packs/stylizednaturemegakit.html (arquivo do espelho oficial https://opengameart.org/content/stylized-nature-megakit) | CC0 1.0 | `assets/third_party/quaternius/stylized_nature_megakit/` | 2026-12-14 | Só glTF; texturas reduzidas a 1024 px; materiais trocados pelos do projeto em tempo de carga |
 | Universal Animation Library (Standard, Godot) | Quaternius | https://quaternius.com/packs/universalanimationlibrary.html (espelho https://opengameart.org/content/universal-animation-library) | CC0 1.0 | `assets/third_party/quaternius/universal_animation_library/` | 2026-12-14 | Renomeado para `animation_library.glb`; roupa provisória por cores de região (em tempo de carga) |
-| Grass Ground | Charlotte Baglioni / Poly Haven | https://polyhaven.com/a/grass_ground | CC0 1.0 | `assets/third_party/polyhaven/grass_ground/` | 2026-12-14 | 1k JPG (albedo e normal GL) |
-| Forest Leaves 02 | Poly Haven | https://polyhaven.com/a/forest_leaves_02 | CC0 1.0 | `assets/third_party/polyhaven/forest_leaves_02/` | 2026-12-14 | idem |
-| Rocky Terrain 02 | Poly Haven | https://polyhaven.com/a/rocky_terrain_02 | CC0 1.0 | `assets/third_party/polyhaven/rocky_terrain_02/` | 2026-12-14 | idem |
-| Forrest Sand 01 | Poly Haven | https://polyhaven.com/a/forrest_sand_01 | CC0 1.0 | `assets/third_party/polyhaven/forrest_sand_01/` | 2026-12-14 | idem |
+
+## Removidos (substituídos pela arte realista, etapa 2.1)
+Da etapa 2.0 (estilo semi-realista, ADR-0003), removidos em 2026-12-15 junto com as espécies,
+materiais e shaders que só eles usavam (`terrain.gdshader`, `foliage.gdshader`,
+`vegetation_opaque.gdshader`, `data/world/terrain_material.tres`):
+- *Stylized Nature MegaKit* (Quaternius, CC0) — árvores, arbustos, flores, cogumelos, pedrinhas.
+  Cogumelos e pedrinhas voltam como itens coletáveis realistas na Fase 3.
+- Texturas Poly Haven *grass_ground*, *forest_leaves_02*, *rocky_terrain_02*, *forrest_sand_01*
+  (CC0) — trocadas pelas camadas de `assets/textures/terrain/`.
 
 ## Avaliados e não usados
 - *Ultimate Animated Character Pack* (Quaternius, CC0): proporções chibi, sem correr/pular.

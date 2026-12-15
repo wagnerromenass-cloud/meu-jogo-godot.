@@ -40,8 +40,9 @@ fonte (Poly Haven, ambientCG, MPFB…)          ~/.cache/floresta-assets/<fonte>
 - Colisão: nunca a malha visual. Formas simples (cápsula, caixa, cilindro) definidas na cena.
 
 ## 3. Materiais
-- **Shaders do projeto** (`assets/shaders/`) para tudo que é natural: `foliage` (cartões),
-  `vegetation_opaque` (troncos, rochas, tocos), `terrain`, `water`, `sky`. `StandardMaterial3D` só para
+- **Shaders do projeto** (`assets/shaders/`) para tudo que é natural: `conifer_foliage` (cartões de
+  agulhas), `plant` (sub-bosque, grama), `bark` (troncos), `impostor` (árvores distantes),
+  `terrain_forest`, `water`, `sky`; rochas e madeira morta usam `ORMMaterial3D` compartilhado. `StandardMaterial3D` só para
   objetos simples (ferramentas, props) e sempre compartilhado.
 - **Um material por espécie/categoria**, guardado em `data/…/materials/*.tres` e reaproveitado por todas
   as instâncias e LODs. Proibido criar material por instância; variação vem de `INSTANCE_CUSTOM` ou

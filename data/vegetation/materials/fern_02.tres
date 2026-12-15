@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/plant.gdshader" id="1_3nqcn"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/fern_02/fern_02_albedo.png" id="2_pnp5s"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/fern_02/fern_02_normal.png" id="3_6lleg"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/fern_02/fern_02_orm.png" id="4_snkd7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_3nqcn")
+shader_parameter/wind_model_height = 0.6
+shader_parameter/wind_sway = 0.05
+shader_parameter/wind_flutter = 0.02
+shader_parameter/shrink_start = null
+shader_parameter/shrink_end = null
+shader_parameter/albedo_texture = ExtResource("2_pnp5s")
+shader_parameter/normal_texture = ExtResource("3_6lleg")
+shader_parameter/orm_texture = ExtResource("4_snkd7")
+shader_parameter/use_orm = null
+shader_parameter/use_normal_map = null
+shader_parameter/weights_from_color = null
+shader_parameter/alpha_cut = null
+shader_parameter/tint = null
+shader_parameter/variation_a = null
+shader_parameter/variation_b = null
+shader_parameter/roughness_scale = null
+shader_parameter/translucency = null
+shader_parameter/up_normal = 0.35

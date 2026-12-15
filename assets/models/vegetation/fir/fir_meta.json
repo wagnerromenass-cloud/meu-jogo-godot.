@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "a": {
+      "height": 18.501,
+      "impostor": {
+        "row": 0,
+        "frame_height": 19.240801391601565,
+        "frame_width": 9.620400695800782
+      },
+      "triangles": {
+        "lod0": 5760,
+        "lod1": 1648
+      },
+      "crown_radius": 2.982
+    },
+    "b": {
+      "height": 13.538,
+      "impostor": {
+        "row": 1,
+        "frame_height": 14.07991683959961,
+        "frame_width": 7.039958419799805
+      },
+      "triangles": {
+        "lod0": 4640,
+        "lod1": 1340
+      },
+      "crown_radius": 2.779
+    },
+    "c": {
+      "height": 14.193,
+      "impostor": {
+        "row": 2,
+        "frame_height": 14.761099700927735,
+        "frame_width": 7.380549850463868
+      },
+      "triangles": {
+        "lod0": 3639,
+        "lod1": 1090
+      },
+      "crown_radius": 3.242
+    }
+  },
+  "source": "Poly Haven fir_tree_01 (CC0)",
+  "timings": {
+    "importar_e_separar": 78.2,
+    "agrupamento": 26.3,
+    "atlas_de_ramos": 201.5,
+    "impostores": 101.6,
+    "madeira": 38.5,
+    "cartoes_e_exportacao": 15.0
+  }
+}

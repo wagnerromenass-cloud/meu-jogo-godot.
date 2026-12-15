@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/rocks/rock_moss_set_01/rock_moss_set_01_albedo.png" id="1_ent7e"]
+[ext_resource type="Texture2D" path="res://assets/models/rocks/rock_moss_set_01/rock_moss_set_01_normal.png" id="2_rpess"]
+[ext_resource type="Texture2D" path="res://assets/models/rocks/rock_moss_set_01/rock_moss_set_01_orm.png" id="3_63pej"]
+
+[resource]
+albedo_texture = ExtResource("1_ent7e")
+orm_texture = ExtResource("3_63pej")
+normal_enabled = true
+normal_texture = ExtResource("2_rpess")
+texture_filter = 5

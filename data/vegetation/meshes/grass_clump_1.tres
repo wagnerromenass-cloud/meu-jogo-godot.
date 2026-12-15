@@ -1,0 +1,15 @@
+[gd_resource type="ArrayMesh" format=4]
+
+[ext_resource type="Material" path="res://data/vegetation/materials/grass_clumps.tres" id="1_43tmc"]
+
+[resource]
+_surfaces = [{
+"aabb": AABB(-0.3069869, 0, -0.34676668, 0.6139738, 0.55, 0.69353336),
+"attribute_data": PackedByteArray("fwAA/4XrUT4Urgc/fwAA/9aj8D4Urgc///8A/4XrUT6uR+E9fwAA/9aj8D4Urgc///8A/9aj8D6uR+E9//8A/4XrUT6uR+E9fwAA/4XrUT4Urgc/fwAA/9aj8D4Urgc///8A/4XrUT6uR+E9fwAA/9aj8D4Urgc///8A/9aj8D6uR+E9//8A/4XrUT6uR+E9fwAA/4XrUT4Urgc/fwAA/9aj8D4Urgc///8A/4XrUT6uR+E9fwAA/9aj8D4Urgc///8A/9aj8D6uR+E9//8A/4XrUT6uR+E9"),
+"format": 34359738399,
+"material": ExtResource("1_43tmc"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 18,
+"vertex_data": PackedByteArray("wVaWPgAAAICWYz2+wVaWvgAAAACWYz0+wVaWPs3MDD+WYz2+wVaWvgAAAACWYz0+wVaWvs3MDD+WYz0+wVaWPs3MDD+WYz2+Yy2dPgAAAIA5syU+Yy2dvgAAAAA5syW+Yy2dPs3MDD85syU+Yy2dvgAAAAA5syW+Yy2dvs3MDD85syW+Yy2dPs3MDD85syU+MdRaPAAAAIBni7E+MdRavAAAAABni7G+MdRaPM3MDD9ni7E+MdRavAAAAABni7G+MdRavM3MDD9ni7G+MdRaPM3MDD9ni7E+/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/")
+}]

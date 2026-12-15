@@ -74,3 +74,23 @@ Ordem de busca do binário: `GODOT_BIN` → instalação do `setup_godot.sh` →
 - Headless não renderiza: FPS, shaders e aparência só podem ser avaliados no editor ou no aparelho.
 - `tools/export_android.sh` gera só APK de **depuração sem Gradle**: o SDK montado usa o build-tools do
   Ubuntu no lugar do 36.1.0 (dl.google.com é bloqueado aqui). Release assinado e Gradle: no seu computador.
+
+## 6. Pipeline de arte realista (Blender como módulo Python)
+
+A conversão dos modelos Poly Haven roda sem interface, com o pacote `bpy` (Blender 5.3) num venv
+próprio. Os resultados já estão versionados; só é preciso rodar de novo para mudar um asset.
+
+```bash
+PY=$(tools/art/setup_blender.sh)                      # instala bpy + numpy + OpenEXR + pillow (uv)
+$PY -I tools/art/fir_trees.py <fir_tree_01_1k.gltf> out/   # abetos: cartões, impostores, LOD (~8 min, ~10 GB RAM)
+$PY -I tools/art/nature_assets.py ~/.cache/floresta-assets/polyhaven out/   # plantas, rochas, tocos (LOD0/LOD1, ORM)
+$PY -I tools/art/grass_atlas.py ~/.cache/floresta-assets/polyhaven out/     # atlas de lâminas e touceiras de grama
+$PY -I tools/art/terrain_textures.py ~/.cache/floresta-assets/polyhaven out/  # camadas do terreno (albedo + NRAO)
+# copiar out/ para assets/models e assets/textures, depois:
+godot --headless --path . --import && python3 tools/configure_texture_imports.py && godot --headless --path . --import
+godot --headless --path . -s tools/art/build_realistic_resources.gd   # materiais e espécies (.tres)
+```
+
+Os downloads (Poly Haven, com User-Agent próprio) ficam em `~/.cache/floresta-assets/`.
+Não rode o conversor dos abetos junto com renders do Godot: os dois juntos passam do limite de
+memória do contêiner.

@@ -1,0 +1,38 @@
+{
+  "id": "rock_moss_set_01",
+  "kind": "solid",
+  "variants": [
+    {
+      "height": 1.205,
+      "triangles_source": 16548,
+      "triangles": [
+        1499,
+        400
+      ]
+    },
+    {
+      "height": 1.473,
+      "triangles_source": 11000,
+      "triangles": [
+        1500,
+        400
+      ]
+    },
+    {
+      "height": 1.262,
+      "triangles_source": 10996,
+      "triangles": [
+        1500,
+        400
+      ]
+    },
+    {
+      "height": 1.768,
+      "triangles_source": 10589,
+      "triangles": [
+        1499,
+        400
+      ]
+    }
+  ]
+}

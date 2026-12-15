@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/dry_branches_medium_01/dry_branches_medium_01_albedo.png" id="1_pif5h"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/dry_branches_medium_01/dry_branches_medium_01_normal.png" id="2_n3fj1"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/dry_branches_medium_01/dry_branches_medium_01_orm.png" id="3_lstd8"]
+
+[resource]
+albedo_texture = ExtResource("1_pif5h")
+orm_texture = ExtResource("3_lstd8")
+normal_enabled = true
+normal_texture = ExtResource("2_n3fj1")
+texture_filter = 5

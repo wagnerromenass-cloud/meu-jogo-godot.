@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/bark.gdshader" id="1_jkihx"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/fir/fir_wood_albedo.png" id="2_bbgds"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/fir/fir_wood_normal.png" id="3_1pexp"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_jkihx")
+shader_parameter/wind_model_height = 16.0
+shader_parameter/wind_sway = 0.18
+shader_parameter/wind_flutter = 0.0
+shader_parameter/shrink_start = null
+shader_parameter/shrink_end = null
+shader_parameter/albedo_texture = ExtResource("2_bbgds")
+shader_parameter/normal_texture = ExtResource("3_1pexp")
+shader_parameter/normal_strength = null
+shader_parameter/tint = Color(0.66, 0.56, 0.48, 1)
+shader_parameter/ao_strength = null
+shader_parameter/roughness = null

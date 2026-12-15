@@ -1,0 +1,22 @@
+{
+  "id": "weed_plant_02",
+  "kind": "plant",
+  "variants": [
+    {
+      "height": 0.072,
+      "triangles_source": 2967,
+      "triangles": [
+        600,
+        160
+      ]
+    },
+    {
+      "height": 0.068,
+      "triangles_source": 2273,
+      "triangles": [
+        600,
+        159
+      ]
+    }
+  ]
+}

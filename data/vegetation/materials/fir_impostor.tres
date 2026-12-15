@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/impostor.gdshader" id="1_qv30b"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/fir/fir_impostor_albedo.png" id="2_hmpx1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qv30b")
+shader_parameter/albedo_texture = ExtResource("2_hmpx1")
+shader_parameter/use_normal_map = null
+shader_parameter/up_normal = null
+shader_parameter/views = 8
+shader_parameter/rows = 4
+shader_parameter/alpha_cut = null
+shader_parameter/base_offset = null
+shader_parameter/tint = null
+shader_parameter/variation_a = null
+shader_parameter/variation_b = null
+shader_parameter/translucency = null

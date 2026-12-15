@@ -28,6 +28,26 @@ vec3 apply_wind(vec3 vertex, mat4 model, float time) {
 	return vertex + offset_local;
 }
 
+// Vento com peso vindo do asset (cor de vértice G: 0 = rígido, 1 = ponta solta; ART_STANDARDS §2).
+// `height` é a altura do vértice (m) usada para a curvatura do tronco.
+vec3 apply_wind_weighted(vec3 vertex, mat4 model, float time, float weight) {
+	vec3 origin = model[3].xyz;
+	float phase = dot(origin.xz, vec2(0.173, 0.291));
+	vec2 dir = normalize(wind_direction + vec2(0.0001));
+	float gust = sin(time * 0.9 + phase + dot(origin.xz, dir) * 0.035) * 0.55
+			+ sin(time * 2.1 + phase * 1.7) * 0.2 + 0.4;
+	// Tronco: curva suave com a altura; ramos: oscilação própria pelo peso.
+	float h = clamp(vertex.y / max(wind_model_height, 0.01), 0.0, 1.0);
+	vec3 offset_world = vec3(dir.x, 0.0, dir.y) * gust * wind_sway * h * h * wind_strength;
+	float branch = sin(time * 2.3 + phase * 3.1 + vertex.y * 0.7) * 0.5 + 0.5;
+	offset_world += vec3(dir.x, -0.35, dir.y) * branch * weight * wind_flutter * 4.0 * wind_strength;
+	float flutter = sin(time * 8.0 + phase * 11.0 + vertex.x * 3.0 + vertex.z * 2.0);
+	offset_world.y += flutter * wind_flutter * weight * wind_strength;
+	float scale_sq = max(dot(model[0].xyz, model[0].xyz), 0.0001);
+	vec3 offset_local = (vec4(offset_world, 0.0) * model).xyz / scale_sq;
+	return vertex + offset_local;
+}
+
 // Encolhe a planta perto da distância máxima (some sem "estalo" e sem transparência).
 uniform float shrink_start = 1000.0;
 uniform float shrink_end = 1100.0;

@@ -9,6 +9,10 @@ signal world_built
 @export var terrain_config: TerrainConfig
 @export var terrain_material: Material
 @export var water_material: ShaderMaterial
+## Pixels por lado da máscara de copas do terreno (0,5 m por pixel na amostra de 128 m).
+@export var canopy_mask_resolution: int = 256
+## Quanto a mancha de agulhas passa da borda da copa (1 = raio da copa).
+@export var canopy_mask_spread: float = 1.3
 
 var generator: TerrainGenerator
 var scatter: ScatterGenerator
@@ -18,10 +22,12 @@ var scatter: ScatterGenerator
 @onready var terrain_shape: CollisionShape3D = $TerrainBody/CollisionShape3D
 @onready var water: MeshInstance3D = $Water
 @onready var vegetation: VegetationLayer = $Vegetation
+@onready var far_forest: VegetationLayer = $FarForest
 @onready var atmosphere: Atmosphere = $Atmosphere
 
 
 func _ready() -> void:
+	add_to_group(BenchmarkRun.WORLD_GROUP)
 	build()
 	Settings.quality_changed.connect(_on_quality_changed)
 
@@ -35,7 +41,7 @@ func build() -> void:
 	generator = TerrainGenerator.new(terrain_config)
 	scatter = ScatterGenerator.new(generator, terrain_config.seed)
 	var size := terrain_config.playable_size
-	var area := Rect2(-size * 0.5, -size * 0.5, size, size)
+	var area := _area()
 	terrain.mesh = TerrainMeshBuilder.build_mesh(generator, area, terrain_config.spacing)
 	terrain.material_override = terrain_material
 	var back := terrain_config.backdrop_size
@@ -55,6 +61,12 @@ func build() -> void:
 	var preset := Settings.get_preset()
 	_apply_water_quality(preset)
 	vegetation.build(scatter, area, preset)
+	far_forest.exclude_rect = area
+	far_forest.ground_grid_spacing = terrain_config.backdrop_spacing
+	far_forest.ground_grid_origin = back_rect.position
+	far_forest.ground_offset = backdrop.position.y
+	far_forest.build(scatter, back_rect, preset)
+	_apply_canopy_mask()
 	world_built.emit()
 
 
@@ -82,6 +94,31 @@ func _apply_terrain_uniforms() -> void:
 		mat.set_shader_parameter(&"water_level", terrain_config.water_level)
 
 
+## Máscara de copas: o chão sob as árvores vira agulhas e escurece (oclusão pré-calculada).
+func _apply_canopy_mask() -> void:
+	var mat := terrain_material as ShaderMaterial
+	if mat == null or mat.shader == null:
+		return
+	var has_mask := false
+	for u in mat.shader.get_shader_uniform_list():
+		has_mask = has_mask or u["name"] == "canopy_mask"
+	if not has_mask:
+		return
+	var area := _area()
+	var image := GroundMaskBuilder.build(
+		vegetation.canopy_transforms, canopy_mask_spread, area, canopy_mask_resolution
+	)
+	mat.set_shader_parameter(&"canopy_mask", ImageTexture.create_from_image(image))
+	mat.set_shader_parameter(
+		&"mask_rect", Vector4(area.position.x, area.position.y, area.size.x, area.size.y)
+	)
+
+
+func _area() -> Rect2:
+	var size := terrain_config.playable_size
+	return Rect2(-size * 0.5, -size * 0.5, size, size)
+
+
 func _apply_water_quality(preset: QualityPreset) -> void:
 	water_material.set_shader_parameter(&"quality", preset.water_quality)
 
@@ -89,3 +126,5 @@ func _apply_water_quality(preset: QualityPreset) -> void:
 func _on_quality_changed(preset: QualityPreset) -> void:
 	_apply_water_quality(preset)
 	vegetation.rebuild(preset)
+	far_forest.rebuild(preset)
+	_apply_canopy_mask()

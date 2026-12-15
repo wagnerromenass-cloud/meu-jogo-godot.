@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="VegetationSpecies" format=3]
+
+[ext_resource type="Material" path="res://data/vegetation/materials/fir_impostor.tres" id="1_a2kyx"]
+[ext_resource type="Material" path="res://data/vegetation/materials/fir_wood.tres" id="2_ivr6g"]
+[ext_resource type="Material" path="res://data/vegetation/materials/fir_foliage.tres" id="3_y0qy0"]
+[ext_resource type="PackedScene" path="res://assets/models/vegetation/fir/fir_a.glb" id="4_c0ywr"]
+[ext_resource type="PackedScene" path="res://assets/models/vegetation/fir/fir_b.glb" id="5_272b6"]
+[ext_resource type="PackedScene" path="res://assets/models/vegetation/fir/fir_c.glb" id="6_dckll"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="7_yqn0s"]
+
+[resource]
+script = ExtResource("7_yqn0s")
+id = &"firs"
+scenes = Array[PackedScene]([ExtResource("4_c0ywr"), ExtResource("5_272b6"), ExtResource("6_dckll")])
+materials = {
+"fir_foliage": ExtResource("3_y0qy0"),
+"fir_wood": ExtResource("2_ivr6g")
+}
+density = 2.6
+scale_min = 0.8
+scale_max = 1.25
+min_height_above_water = 0.8
+max_height = 45.0
+max_slope_degrees = 34.0
+noise_min = 0.2
+noise_frequency = 0.02
+sink = 0.25
+clearing_margin = 4.0
+cast_shadow = true
+visibility_end = 220.0
+canopy_radius = 3.001
+cell_size = 48.0
+lod1_distance = 32.0
+impostor_distance = 70.0
+impostor_material = ExtResource("1_a2kyx")
+impostor_sizes = PackedVector2Array(9.6204, 19.2408, 7.0399585, 14.079917, 7.38055, 14.7611)
+impostor_rows = PackedInt32Array(0, 1, 2)

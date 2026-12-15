@@ -26,3 +26,4 @@ override.cfg
 
 # Marcadores do tools/fetch_assets.sh
 assets/third_party/**/.done
+__pycache__/

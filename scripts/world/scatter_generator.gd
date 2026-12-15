@@ -27,7 +27,7 @@ func scatter(species: VegetationSpecies, rect: Rect2, density_scale: float = 1.0
 	_mask.frequency = species.noise_frequency
 	var cfg := generator.config
 	var attempts := int(roundf(rect.get_area() / 100.0 * species.density * density_scale))
-	var variant_count := maxi(species.scenes.size() + species.meshes.size(), 1)
+	var variant_count := species.variant_count()
 	for i in attempts:
 		var x := rect.position.x + rng.randf() * rect.size.x
 		var z := rect.position.y + rng.randf() * rect.size.y

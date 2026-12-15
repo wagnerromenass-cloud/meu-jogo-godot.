@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/plant.gdshader" id="1_go0k5"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/weed_plant_02/weed_plant_02_albedo.png" id="2_pnsjd"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/weed_plant_02/weed_plant_02_normal.png" id="3_a1vre"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/weed_plant_02/weed_plant_02_orm.png" id="4_4thhd"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_go0k5")
+shader_parameter/wind_model_height = 0.8
+shader_parameter/wind_sway = 0.08
+shader_parameter/wind_flutter = 0.02
+shader_parameter/shrink_start = null
+shader_parameter/shrink_end = null
+shader_parameter/albedo_texture = ExtResource("2_pnsjd")
+shader_parameter/normal_texture = ExtResource("3_a1vre")
+shader_parameter/orm_texture = ExtResource("4_4thhd")
+shader_parameter/use_orm = null
+shader_parameter/use_normal_map = null
+shader_parameter/weights_from_color = null
+shader_parameter/alpha_cut = null
+shader_parameter/tint = null
+shader_parameter/variation_a = null
+shader_parameter/variation_b = null
+shader_parameter/roughness_scale = null
+shader_parameter/translucency = null
+shader_parameter/up_normal = 0.35

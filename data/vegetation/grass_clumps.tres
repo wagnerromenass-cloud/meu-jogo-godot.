@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="VegetationSpecies" format=3]
+
+[ext_resource type="ArrayMesh" path="res://data/vegetation/meshes/grass_clump_0.tres" id="1_077p2"]
+[ext_resource type="ArrayMesh" path="res://data/vegetation/meshes/grass_clump_1.tres" id="2_oo8xj"]
+[ext_resource type="ArrayMesh" path="res://data/vegetation/meshes/grass_clump_2.tres" id="3_w7eu5"]
+[ext_resource type="ArrayMesh" path="res://data/vegetation/meshes/grass_clump_3.tres" id="4_1rw7d"]
+[ext_resource type="ArrayMesh" path="res://data/vegetation/meshes/grass_clump_4.tres" id="5_s6hb6"]
+[ext_resource type="Script" path="res://scripts/resources/vegetation_species.gd" id="6_lsr4y"]
+
+[resource]
+script = ExtResource("6_lsr4y")
+id = &"grass_clumps"
+meshes = Array[Mesh]([ExtResource("1_077p2"), ExtResource("2_oo8xj"), ExtResource("3_w7eu5"), ExtResource("4_1rw7d"), ExtResource("5_s6hb6")])
+density = 14.0
+scale_min = 0.7
+scale_max = 1.2
+min_height_above_water = 0.2
+max_height = 34.0
+max_slope_degrees = 40.0
+align_to_normal = 0.6
+noise_min = 0.3
+noise_frequency = 0.04
+sink = 0.02
+is_detail = true
+impostor_sizes = PackedVector2Array()
+impostor_rows = PackedInt32Array()

@@ -1,0 +1,14 @@
+{
+  "id": "stone_01",
+  "kind": "solid",
+  "variants": [
+    {
+      "height": 0.072,
+      "triangles_source": 53520,
+      "triangles": [
+        1199,
+        300
+      ]
+    }
+  ]
+}

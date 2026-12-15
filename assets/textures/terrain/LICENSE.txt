@@ -1,0 +1,3 @@
+Fonte: Poly Haven (https://polyhaven.com) — forest_ground_04, forest_leaves_04, leafy_grass, rock_face_03, brown_mud_02
+Licença: CC0 1.0 Universal (domínio público). Crédito opcional: Poly Haven.
+Convertido para o jogo por tools/art/ (decimação, LOD, empacotamento de texturas).

@@ -1,0 +1,14 @@
+{
+  "id": "dead_tree_trunk",
+  "kind": "solid",
+  "variants": [
+    {
+      "height": 0.29,
+      "triangles_source": 101802,
+      "triangles": [
+        1499,
+        400
+      ]
+    }
+  ]
+}

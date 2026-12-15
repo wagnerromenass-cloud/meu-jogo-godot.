@@ -50,3 +50,25 @@ func test_collision_matches_heights() -> void:
 	assert_eq(shape.map_depth, 9)
 	# Amostra (col 3, row 5) = ponto (0 + 3, 0 + 5).
 	assert_almost_eq(shape.map_data[5 * 9 + 3], _gen.height_at(3.0, 5.0), 0.0001)
+
+
+func test_mesh_height_matches_triangles_of_coarse_grid() -> void:
+	var rect := Rect2(-450, -450, 900, 900)
+	var spacing := 12.0
+	var mesh := TerrainMeshBuilder.build_mesh(_gen, rect, spacing)
+	var faces := mesh.get_faces()
+	# O centróide de cada triângulo amostrado deve cair na própria face (plano dos 3 vértices).
+	for t in range(0, faces.size(), 3 * 997):
+		var a := faces[t]
+		var b := faces[t + 1]
+		var c := faces[t + 2]
+		var p := (a + b + c) / 3.0
+		var h := TerrainMeshBuilder.mesh_height_at(_gen, rect.position, spacing, p.x, p.z)
+		assert_almost_eq(h, p.y, 0.01)
+	# Nos vértices, coincide com o terreno exato.
+	var corner := rect.position + Vector2(spacing, spacing) * 10.0
+	assert_almost_eq(
+		TerrainMeshBuilder.mesh_height_at(_gen, rect.position, spacing, corner.x, corner.y),
+		_gen.height_at(corner.x, corner.y),
+		0.001
+	)

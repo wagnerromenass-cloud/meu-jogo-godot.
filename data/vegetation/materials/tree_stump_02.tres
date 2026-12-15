@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/tree_stump_02/tree_stump_02_albedo.png" id="1_ryygq"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/tree_stump_02/tree_stump_02_normal.png" id="2_36q3v"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/tree_stump_02/tree_stump_02_orm.png" id="3_efmya"]
+
+[resource]
+albedo_texture = ExtResource("1_ryygq")
+orm_texture = ExtResource("3_efmya")
+normal_enabled = true
+normal_texture = ExtResource("2_36q3v")
+texture_filter = 5

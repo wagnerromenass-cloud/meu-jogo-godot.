@@ -1,0 +1,22 @@
+{
+  "id": "nettle_plant",
+  "kind": "plant",
+  "variants": [
+    {
+      "height": 0.193,
+      "triangles_source": 8080,
+      "triangles": [
+        800,
+        364
+      ]
+    },
+    {
+      "height": 0.217,
+      "triangles_source": 6984,
+      "triangles": [
+        799,
+        308
+      ]
+    }
+  ]
+}

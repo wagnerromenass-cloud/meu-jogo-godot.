@@ -41,8 +41,8 @@ timeout 300 xvfb-run -a -s "-screen 0 ${SIZE}x24" "$GODOT" --path . --audio-driv
   >"$TMP/log.txt" 2>&1
 STATUS=$?
 grep -E "^(Vulkan|OpenGL)" "$TMP/log.txt" || true
-if grep -Eq "SCRIPT ERROR|^ERROR:" "$TMP/log.txt"; then
-  grep -E -A2 "SCRIPT ERROR|^ERROR:" "$TMP/log.txt"
+if grep -Eq "SCRIPT ERROR|SHADER ERROR|^ERROR:" "$TMP/log.txt"; then
+  grep -E -A2 "SCRIPT ERROR|SHADER ERROR|^ERROR:" "$TMP/log.txt"
 fi
 LAST="$(ls "$TMP"/frame*.png 2>/dev/null | sort | tail -n1)"
 if [[ $STATUS -ne 0 || -z "$LAST" ]]; then

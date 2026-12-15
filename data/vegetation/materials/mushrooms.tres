@@ -1,7 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3]
-
-[ext_resource type="Texture2D" path="res://assets/third_party/quaternius/stylized_nature_megakit/Mushrooms.png" id="1_wucne"]
-
-[resource]
-albedo_texture = ExtResource("1_wucne")
-roughness = 0.7

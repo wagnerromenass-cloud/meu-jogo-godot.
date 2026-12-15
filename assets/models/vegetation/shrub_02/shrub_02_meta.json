@@ -1,0 +1,30 @@
+{
+  "id": "shrub_02",
+  "kind": "plant",
+  "variants": [
+    {
+      "height": 1.315,
+      "triangles_source": 9234,
+      "triangles": [
+        1500,
+        400
+      ]
+    },
+    {
+      "height": 1.689,
+      "triangles_source": 7590,
+      "triangles": [
+        1500,
+        400
+      ]
+    },
+    {
+      "height": 1.506,
+      "triangles_source": 5242,
+      "triangles": [
+        1499,
+        400
+      ]
+    }
+  ]
+}

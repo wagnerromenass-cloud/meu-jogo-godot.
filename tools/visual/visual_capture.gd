@@ -8,7 +8,7 @@ const VIEWS: Dictionary = {
 	"clearing": [Vector3(-6, 2.2, 18), Vector3(4, 1.0, -4)],
 	"lake": [Vector3(4, 3.0, 2), Vector3(22, -0.5, -20)],
 	"forest": [Vector3(-20, 2.0, -10), Vector3(-30, 3.0, -40)],
-	"vista": [Vector3(-40, 14, 45), Vector3(15, 0, -20)],
+	"vista": [Vector3(-46, 30, 52), Vector3(10, 4, -30)],
 }
 
 var _frames: int = 0

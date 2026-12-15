@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/conifer_foliage.gdshader" id="1_wbovb"]
+[ext_resource type="Texture2D" path="res://assets/models/vegetation/fir/fir_foliage_albedo.png" id="2_ru3l3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wbovb")
+shader_parameter/wind_model_height = 16.0
+shader_parameter/wind_sway = 0.18
+shader_parameter/wind_flutter = 0.035
+shader_parameter/shrink_start = null
+shader_parameter/shrink_end = null
+shader_parameter/albedo_texture = ExtResource("2_ru3l3")
+shader_parameter/use_normal_map = null
+shader_parameter/alpha_cut = null
+shader_parameter/normal_strength = null
+shader_parameter/tint = null
+shader_parameter/variation_a = null
+shader_parameter/variation_b = null
+shader_parameter/ao_strength = null
+shader_parameter/roughness = null
+shader_parameter/specular = null
+shader_parameter/translucency = null

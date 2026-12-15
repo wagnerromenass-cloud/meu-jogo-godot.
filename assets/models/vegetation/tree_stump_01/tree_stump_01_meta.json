@@ -1,0 +1,14 @@
+{
+  "id": "tree_stump_01",
+  "kind": "solid",
+  "variants": [
+    {
+      "height": 0.573,
+      "triangles_source": 41046,
+      "triangles": [
+        1500,
+        400
+      ]
+    }
+  ]
+}

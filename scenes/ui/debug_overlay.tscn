@@ -41,6 +41,30 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 18
 text = "Qualidade ▸"
 
+[node name="BenchRow" type="HBoxContainer" parent="Panel/Box"]
+layout_mode = 2
+
+[node name="BenchShortButton" type="Button" parent="Panel/Box/BenchRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 56)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Benchmark 60 s"
+
+[node name="BenchLongButton" type="Button" parent="Panel/Box/BenchRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 56)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Benchmark 10 min"
+
+[node name="ResultLabel" type="Label" parent="Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
 [node name="RefreshTimer" type="Timer" parent="."]
 unique_name_in_owner = true
 autostart = true
